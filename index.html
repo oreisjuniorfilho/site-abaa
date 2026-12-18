@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		
+	<!-- Tags Open Graph (Pré-visualização no WhatsApp e Redes Sociais) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="ABAA - Associação Beneficente Amor e Ação">
+    <meta property="og:title" content="ABAA - Transformando vidas através do Amor, da Fé e da Ação">
+    <meta property="og:description" content="Acolhemos famílias em situação de vulnerabilidade em Salvador com assistência social, cursos e fortalecimento espiritual. Conheça nossos projetos e faça parte!">
+    <meta property="og:url" content="https://seu-dominio-aqui.com.br">
+    <meta property="og:image" content="https://seu-dominio-aqui.com.br">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+
+    <!-- Compatibilidade extra para X / Twitter e alguns mensageiros -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ABAA - Associação Beneficente Amor e Ação">
+    <meta name="twitter:description" content="Acolhemos famílias em Salvador com assistência social, cursos e fortalecimento espiritual.">
+    <meta name="twitter:image" content="https://seu-dominio-aqui.com.br">
+
+	
+    <title>ABAA - Associação Beneficente Amor e Ação</title>
+    	
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/logotipo_abaa.png">
+	
+	
+    <style>
+        :root { --azul: #1B365D; --azul-claro: #2C5282; --laranja: #E07A5F; --verde: #25D366; --fundo: #F8FAFC; --texto: #2D3748; --suave: #4A5568; --branco: #FFFFFF; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        			
+		html {
+			scroll-behavior: smooth;
+		}
+		body {
+			max-width: 100%;
+			overflow-x: hidden;
+			padding-top: 72px;
+			font-family: 'Open Sans', sans-serif;
+			color: var(--texto);
+			line-height: 1.6;
+		}
+		
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; color: var(--azul); }
+		       
+		
+		header {
+			background: var(--branco);
+			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			z-index: 1000;
+		}
+        		
+		.nav-container {
+			max-width: 1250px;
+			margin: 0 auto;
+			padding: 1rem 1.5rem 1rem 1rem;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			position: relative;
+		}
+
+		
+        .logo { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--azul); text-decoration: none; }
+        .logo span { color: var(--laranja); }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; align-items: center; }
+        nav a { text-decoration: none; color: var(--texto); font-weight: 600; font-size: 0.95rem; }
+        .btn-nav { background: var(--laranja); color: var(--branco) !important; padding: 0.6rem 1.2rem; border-radius: 5px; }
+        .hero { background: linear-gradient(135deg, rgba(27,54,93,0.92), rgba(44,82,130,0.85)), url('https://unsplash.com') center/cover; color: var(--branco); text-align: center; padding: 6rem 1.5rem 4.5rem; }
+		.hero-tag { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 1.2rem; color: #FBD38D; }
+		.hero h1 { color: var(--branco); font-size: 2.6rem; max-width: 820px; margin: 0 auto 1.2rem; line-height: 1.25; }
+		.hero p { font-size: 1.15rem; max-width: 680px; margin: 0 auto 2.2rem; color: #E2E8F0; }
+		.hero-botoes { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+		.btn-hero { display: inline-block; background: var(--laranja); color: var(--branco); padding: 1rem 2rem; font-weight: 600; text-decoration: none; border-radius: 6px; transition: 0.3s; box-shadow: 0 4px 14px rgba(224,122,95,0.4); }
+		.btn-hero:hover { transform: translateY(-2px); filter: brightness(1.05); }
+		.btn-hero-sec { display: inline-block; background: transparent; color: var(--branco); border: 2px solid rgba(255,255,255,0.7); padding: 0.9rem 1.8rem; font-weight: 600; text-decoration: none; border-radius: 6px; transition: 0.3s; }
+		.btn-hero-sec:hover { background: rgba(255,255,255,0.12); border-color: var(--branco); }
+		.hero-destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 850px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.18); }
+		.hero-destaques div strong { display: block; font-size: 1.15rem; color: #FBD38D; margin-bottom: 0.2rem; }
+		.hero-destaques div span { font-size: 0.88rem; color: #CBD5E0; }
+		
+		@media (max-width: 768px) {
+			.nav-container {
+				padding: 0.9rem 1rem;
+			}
+
+			.logo {
+				font-size: 1.15rem;
+			}
+
+			.menu-toggle {
+				display: flex;
+			}
+
+			nav {
+				position: absolute;
+				top: 100%;
+				left: 0;
+				width: 100%;
+				background-color: var(--branco);
+				box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+				max-height: 0;
+				overflow: hidden;
+				transition: max-height 0.35s ease-out;
+			}
+
+			nav.aberto {
+				max-height: 480px;
+			}
+
+			nav ul {
+				flex-direction: column;
+				padding: 1.2rem 1.5rem 1.8rem;
+				gap: 0.9rem;
+				align-items: stretch;
+				text-align: center;
+			}
+
+			nav a {
+				display: block;
+				padding: 0.45rem 0;
+				font-size: 1rem;
+			}
+
+			.btn-nav {
+				margin-top: 0.4rem;
+				padding: 0.85rem 1.2rem;
+			}
+
+			section {
+				padding: 3.2rem 1rem;
+			}
+
+			.hero {
+				padding: 4.5rem 1rem 3.5rem;
+			}
+
+			.hero h1 {
+				font-size: 1.65rem;
+			}
+
+			.hero p {
+				font-size: 1rem;
+			}
+
+			.hero-destaques {
+				grid-template-columns: 1fr;
+				gap: 0.9rem;
+			}
+
+			.hero-logo-fundo {
+				width: 240px;
+				height: 240px;
+			}
+
+			.grid-2,
+			.cards-grid,
+			.parceiros-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.doacao-box {
+				padding: 1.6rem 1.1rem;
+			}
+
+			.pix-card,
+			.contato-card,
+			.card {
+				padding: 1.5rem 1.1rem;
+			}
+
+			.chave-pix {
+				font-size: 0.98rem;
+				padding: 0.7rem 0.5rem;
+			}
+
+			.apoiadores-flutuante {
+				left: 10px;
+				bottom: 10px;
+				width: calc(100vw - 76px);
+				max-width: 230px;
+				padding: 0.6rem 0.7rem;
+			}
+
+			.trilha-logos img,
+			.logo-fallback {
+				height: 32px;
+			}
+
+			.btn-topo {
+				right: 10px;
+				bottom: 10px;
+				width: 42px;
+				height: 42px;
+				font-size: 1.2rem;
+			}
+		}	
+		
+        section { padding: 4.5rem 1.5rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 1rem; }
+        .section-subtitle { text-align: center; color: var(--suave); max-width: 700px; margin: 0 auto 3rem; }
+        .subtitulo-area { text-align: center; font-size: 1.55rem; margin: 3.5rem 0 1.5rem; padding-top: 2.5rem; border-top: 1px solid #E2E8F0; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+        .badge { display: inline-block; background: #EBF8FF; color: var(--azul-claro); padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
+        .sobre-img { width: 100%; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .bg-claro { background: var(--fundo); }
+        .cards-grid { 
+			display: grid; 
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+			gap: 2rem; 
+			}
+        .card { background: var(--branco); padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-top: 4px solid var(--laranja); }
+        .card h3 { margin-bottom: 1rem; }
+        .projeto-card { background: var(--branco); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid #EDF2F7; }
+        .projeto-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .projeto-info { padding: 1.5rem; }
+        .projeto-info h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .projeto-info p { color: var(--suave); font-size: 0.95rem; }
+        .tag-evento { display: inline-block; background: #FFF5F2; color: var(--laranja); font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px; margin-bottom: 0.6rem; text-transform: uppercase; }
+        .doacao-box { background: var(--azul); color: var(--branco); border-radius: 12px; padding: 3rem; }
+        .doacao-box h2 { color: var(--branco); margin-bottom: 1rem; }
+        .dados-bancarios { background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--laranja); margin-top: 1.5rem; }
+        .dados-bancarios p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .pix-card { background: var(--branco); color: var(--texto); padding: 2rem; border-radius: 8px; text-align: center; }
+        .chave-pix { background: var(--fundo); border: 1px dashed var(--azul-claro); padding: 0.8rem; border-radius: 6px; font-family: monospace; font-size: 1.15rem; font-weight: bold; margin: 1rem 0; color: var(--azul); }
+        .btn-copiar { background: var(--azul); color: var(--branco); border: none; padding: 0.85rem; border-radius: 5px; cursor: pointer; font-weight: 600; width: 100%; }
+        .feedback { display: none; color: #2F855A; font-size: 0.85rem; font-weight: 600; margin-top: 0.6rem; }
+        .contato-card { background: var(--branco); padding: 2.5rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); height: 100%; }
+        .contato-card h3 { margin-bottom: 1rem; }
+        .contato-card p { color: var(--suave); margin-bottom: 1rem; font-size: 0.95rem; }
+        .contato-card a.link-texto { color: var(--azul-claro); text-decoration: none; font-weight: 600; }
+        .btn-wpp { display: inline-block; background: var(--verde); color: var(--branco); text-decoration: none; font-weight: 700; padding: 1rem 1.5rem; border-radius: 6px; text-align: center; width: 100%; margin-top: 0.5rem; }
+        footer { background: #11223D; color: #A0AEC0; text-align: center; padding: 2.5rem 1.5rem; font-size: 0.9rem; }
+        footer strong { color: var(--branco); }
+        @media (max-width: 768px) { nav ul { display: none; } .grid-2 { grid-template-columns: 1fr; } .hero h1 { font-size: 1.8rem; } }
+		
+		/* Botão Flutuante Voltar ao Topo */
+		.btn-topo {
+			position: fixed;
+			bottom: 25px;
+			right: 25px;
+			width: 48px;
+			height: 48px;
+			background-color: var(--laranja);
+			color: var(--branco);
+			border: none;
+			border-radius: 50%;
+			font-size: 1.4rem;
+			font-weight: bold;
+			cursor: pointer;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+			display: none;
+			align-items: center;
+			justify-content: center;
+			z-index: 999;
+			transition: transform 0.3s, background-color 0.3s;
+		}
+		.btn-topo:hover {
+			background-color: var(--azul);
+			transform: translateY(-3px);
+		}
+		
+		/* =========================================
+		   ANIMAÇÕES E MOVIMENTOS SUAVES (ABAA)
+		   ========================================= */
+
+		/* 1. Definição dos movimentos contínuos */
+		@keyframes flutuarSuave {
+			0%, 100% {
+				transform: translateY(0px);
+			}
+			50% {
+				transform: translateY(-6px);
+			}
+		}
+
+		@keyframes pulsoDoacao {
+			0% {
+				box-shadow: 0 0 0 0 rgba(224, 122, 95, 0.65);
+			}
+			70% {
+				box-shadow: 0 0 0 14px rgba(224, 122, 95, 0);
+			}
+			100% {
+				box-shadow: 0 0 0 0 rgba(224, 122, 95, 0);
+			}
+		}
+
+		@keyframes surgirDeBaixo {
+			from {
+				opacity: 0;
+				transform: translateY(22px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		/* 2. Aplicação nos elementos do Banner Principal */
+		.hero-tag {
+			animation: flutuarSuave 3.5s ease-in-out infinite;
+		}
+
+		.hero h1 {
+			animation: surgirDeBaixo 0.8s ease-out forwards;
+		}
+
+		.hero p {
+			animation: surgirDeBaixo 1.1s ease-out forwards;
+		}
+
+		.btn-hero {
+			animation: pulsoDoacao 2.5s infinite;
+		}
+
+		/* 3. Movimento ao interagir com Cards e images */
+		.card, .projeto-card, .contato-card {
+			transition: transform 0.35s ease, box-shadow 0.35s ease;
+		}
+
+		.card:hover, .projeto-card:hover, .contato-card:hover {
+			transform: translateY(-8px);
+			box-shadow: 0 14px 28px rgba(27, 54, 93, 0.14);
+		}
+
+		.projeto-card img {
+			transition: transform 0.5s ease;
+		}
+
+		.projeto-card:hover img {
+			transform: scale(1.06);
+		}
+
+		/* 4. Movimento contínuo no botão flutuante do topo */
+		.btn-topo {
+			animation: flutuarSuave 3s ease-in-out infinite;
+		}
+
+		/* Efeito Scroll Reveal (Aparecer ao rolar a página) */
+		.revelar {
+			opacity: 0;
+			transform: translateY(35px);
+			transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+		}
+
+		.revelar.ativo {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+        /* =========================================
+		   PAINEL FLUTUANTE DE APOIADORES (ABAA)
+		   ========================================= */
+		.apoiadores-flutuante {
+			position: fixed;
+			bottom: 25px;
+			left: 25px;
+			width: 310px;
+			background: var(--branco);
+			border-radius: 12px;
+			box-shadow: 0 10px 30px rgba(27, 54, 93, 0.22);
+			border-top: 4px solid var(--azul);
+			padding: 0.9rem 1rem;
+			z-index: 998;
+			animation: surgirDeBaixo 0.8s ease-out forwards;
+		}
+
+		.apoiadores-topo {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 0.6rem;
+		}
+
+		.apoiadores-topo span {
+			font-family: 'Montserrat', sans-serif;
+			font-size: 0.78rem;
+			font-weight: 700;
+			color: var(--azul);
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		.btn-fechar-apoiadores {
+			background: none;
+			border: none;
+			color: var(--suave);
+			font-size: 1.1rem;
+			cursor: pointer;
+			line-height: 1;
+			padding: 0 4px;
+		}
+
+		.btn-fechar-apoiadores:hover {
+			color: var(--laranja);
+		}
+
+		.carrossel-logos {
+			overflow: hidden;
+			width: 100%;
+			position: relative;
+		}
+
+		.trilha-logos {
+			display: flex;
+			gap: 1.5rem;
+			width: max-content;
+			animation: deslizarLogos 14s linear infinite;
+		}
+
+		.trilha-logos:hover {
+			animation-play-state: paused;
+		}
+
+		.trilha-logos img {
+			height: 42px;
+			width: auto;
+			object-fit: contain;
+			filter: grayscale(20%);
+			transition: transform 0.3s, filter 0.3s;
+		}
+
+		.trilha-logos img:hover {
+			filter: grayscale(0%);
+			transform: scale(1.08);
+		}
+
+		@keyframes deslizarLogos {
+			0% { transform: translateX(0); }
+			100% { transform: translateX(-50%); }
+		}
+
+		@media (max-width: 768px) {
+			.apoiadores-flutuante {
+				left: 15px;
+				bottom: 15px;
+				width: 240px;
+				padding: 0.7rem 0.8rem;
+			}
+			.trilha-logos img {
+				height: 34px;
+			}
+		}
+		
+		/* =========================================
+		   LOGOTIPO DA ONG NO PLANO DE FUNDO (HERO)
+		   ========================================= */
+		/*.hero {
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero .container {
+			position: relative;
+			z-index: 2; /* Mantém textos e botões sempre à frente do logotipo */
+		}
+		
+        .hero-logo-fundo {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 380px;
+			height: 380px;
+			border-radius: 50%; /* Deixa a imagem perfeitamente circular */
+			object-fit: cover;  /* Garante que o logotipo preencha o círculo sem distorcer */
+			opacity: 0.16;      /* Transparência suave */
+			z-index: 1;
+			pointer-events: none;
+			box-shadow: 0 0 40px rgba(255, 255, 255, 0.08); /* Brilho circular discreto */
+			animation: pulsoLogoFundo 7s ease-in-out infinite;
+		}
+
+		@media (max-width: 768px) {
+			.hero-logo-fundo {
+				width: 260px;
+				height: 260px;
+			}
+		}
+
+		@keyframes pulsoLogoFundo {
+			0%, 100% {
+				transform: translate(-50%, -50%) scale(1);
+				opacity: 0.13;
+			}
+			50% {
+				transform: translate(-50%, -50%) scale(1.04);
+				opacity: 0.18;
+			}
+		}
+		
+		.logo-fallback {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			height: 42px;
+			padding: 0 14px;
+			background: #EDF2F7;
+			color: var(--azul);
+			font-family: 'Montserrat', sans-serif;
+			font-size: 0.78rem;
+			font-weight: 700;
+			border-radius: 6px;
+			white-space: nowrap;
+		}*/
+		
+        /* =========================================
+		   MENU HAMBÚRGUER RESPONSIVO (MOBILE)
+		   ========================================= */
+		.menu-toggle {
+			display: none;
+			flex-direction: column;
+			justify-content: space-between;
+			width: 30px;
+			height: 21px;
+			background: transparent;
+			border: none;
+			cursor: pointer;
+			padding: 0;
+			z-index: 1001;
+		}
+
+		.menu-toggle span {
+			display: block;
+			width: 100%;
+			height: 3px;
+			background-color: var(--azul);
+			border-radius: 3px;
+			transition: transform 0.3s ease, opacity 0.3s ease;
+		}
+
+		/* Animação do ícone virando um "X" quando aberto */
+		.menu-toggle.ativo span:nth-child(1) {
+			transform: translateY(9px) rotate(45deg);
+		}
+		.menu-toggle.ativo span:nth-child(2) {
+			opacity: 0;
+		}
+		.menu-toggle.ativo span:nth-child(3) {
+			transform: translateY(-9px) rotate(-45deg);
+		}
+
+		@media (max-width: 768px) {
+			.menu-toggle {
+				display: flex;
+			}
+
+			nav {
+				position: absolute;
+				top: 100%;
+				left: 0;
+				width: 100%;
+				background-color: var(--branco);
+				box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+				max-height: 0;
+				overflow: hidden;
+				transition: max-height 0.35s ease-out;
+			}
+
+			nav.aberto {
+				max-height: 420px;
+			}
+
+			nav ul {
+				display: flex !important;
+				flex-direction: column;
+				padding: 1.2rem 1.5rem 1.8rem;
+				gap: 1rem;
+				align-items: stretch;
+				text-align: center;
+			}
+
+			nav a {
+				display: block;
+				padding: 0.5rem 0;
+				font-size: 1.05rem;
+			}
+
+			.btn-nav {
+				margin-top: 0.4rem;
+				padding: 0.85rem 1.2rem;
+			}
+		}
+
+        .rota-botoes {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 0.75rem;
+			margin-top: 1.2rem;
+		}
+
+		.btn-rota {
+			display: inline-block;
+			text-decoration: none;
+			font-weight: 700;
+			font-size: 0.9rem;
+			padding: 0.85rem 1rem;
+			border-radius: 6px;
+			text-align: center;
+			color: var(--branco);
+			transition: filter 0.25s, transform 0.2s;
+		}
+
+		.btn-rota:hover {
+			filter: brightness(1.06);
+			transform: translateY(-2px);
+		}
+
+		.btn-maps {
+			background-color: var(--azul-claro);
+		}
+
+		.btn-waze {
+			background-color: #33CCFF;
+			color: #0F2942;
+		}
+
+		@media (max-width: 480px) {
+			.rota-botoes {
+				grid-template-columns: 1fr;
+			}
+		}
+
+        .atendimento-botoes {
+			display: flex;
+			flex-direction: column;
+			gap: 0.7rem;
+			margin-top: 0.8rem;
+		}
+
+		.atendimento-botoes .btn-wpp {
+			margin-top: 0;
+		}
+
+		.btn-email {
+			display: inline-block;
+			background: var(--azul);
+			color: var(--branco);
+			text-decoration: none;
+			font-weight: 700;
+			padding: 0.95rem 1.5rem;
+			border-radius: 6px;
+			text-align: center;
+			width: 100%;
+			transition: background-color 0.25s, transform 0.2s;
+		}
+
+		.btn-email:hover {
+			background: var(--azul-claro);
+			transform: translateY(-2px);
+		}
+		
+		.form-divider {
+		display: flex;
+		align-items: center;
+		text-align: center;
+		margin: 1.5rem 0 1.2rem;
+		color: var(--suave);
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+
+	.form-divider::before,
+	.form-divider::after {
+		content: "";
+		flex: 1;
+		border-bottom: 1px solid #E2E8F0;
+	}
+
+	.form-divider span {
+		padding: 0 0.75rem;
+	}
+
+	.form-contato {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.form-contato input,
+	.form-contato textarea {
+		width: 100%;
+		padding: 0.8rem 0.95rem;
+		border: 1px solid #CBD5E0;
+		border-radius: 6px;
+		font-family: 'Open Sans', sans-serif;
+		font-size: 0.92rem;
+		color: var(--texto);
+		background-color: var(--fundo);
+		transition: border-color 0.25s, background-color 0.25s;
+	}
+
+	.form-contato input:focus,
+	.form-contato textarea:focus {
+		outline: none;
+		border-color: var(--azul-claro);
+		background-color: var(--branco);
+	}
+
+	.form-contato textarea {
+		resize: vertical;
+	}
+
+	.btn-enviar-form {
+		background-color: var(--azul);
+		color: var(--branco);
+		border: none;
+		padding: 0.9rem 1.2rem;
+		border-radius: 6px;
+		font-family: 'Montserrat', sans-serif;
+		font-weight: 600;
+		font-size: 0.95rem;
+		cursor: pointer;
+		transition: background-color 0.25s, transform 0.2s;
+	}
+
+	.btn-enviar-form:hover {
+		background-color: var(--azul-claro);
+		transform: translateY(-1px);
+	}
+
+	.btn-enviar-form:disabled {
+		opacity: 0.7;
+		cursor: not-allowed;
+	}
+
+    .form-contato input.campo-invalido,
+	.form-contato textarea.campo-invalido {
+		border-color: #E53E3E;
+		background-color: #FFF5F5;
+	}
+
+	.feedback-erro {
+		display: none;
+		color: #C53030;
+		font-size: 0.85rem;
+		font-weight: 600;
+		margin-top: 0.2rem;
+	}
+    </style>
+	
+	<!-- Estilos CSS -->
+	<style>
+	
+	/* =========================================
+	   EFEITO PULSANTE NOS DESTAQUES DO HERO
+	   ========================================= */
+	.hero-destaques div {
+		background: rgba(255, 255, 255, 0.07);
+		border: 1px solid rgba(251, 211, 141, 0.25);
+		border-radius: 10px;
+		padding: 1.1rem 1rem;
+		animation: pulsarDestaque 3.2s ease-in-out infinite;
+		transition: transform 0.3s ease, background-color 0.3s ease;
+	}
+
+	/* Cria um efeito de onda suave entre os 3 cartões */
+	.hero-destaques div:nth-child(1) {
+		animation-delay: 0s;
+	}
+
+	.hero-destaques div:nth-child(2) {
+		animation-delay: 0.5s;
+	}
+
+	.hero-destaques div:nth-child(3) {
+		animation-delay: 1s;
+	}
+
+	.hero-destaques div:hover {
+		animation-play-state: paused;
+		transform: translateY(-4px);
+		background: rgba(255, 255, 255, 0.14);
+		border-color: #FBD38D;
+	}
+
+	@keyframes pulsarDestaque {
+		0%, 100% {
+			transform: scale(1);
+			box-shadow: 0 0 0 0 rgba(251, 211, 141, 0);
+		}
+		50% {
+			transform: scale(1.035);
+			box-shadow: 0 0 18px 2px rgba(251, 211, 141, 0.22);
+		}
+	}
+
+	
+	/* =========================================
+	   SEÇÃO DE PARCEIROS E APOIADORES
+	   ========================================= */
+	.parceiros-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 1.5rem;
+		align-items: center;
+	}
+
+	.parceiro-item {
+		background: var(--branco);
+		height: 110px;
+		padding: 1.2rem;
+		border-radius: 10px;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+		border: 1px solid #EDF2F7;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.parceiro-item:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 10px 22px rgba(27, 54, 93, 0.12);
+	}
+
+	.parceiro-item img {
+		max-width: 100%;
+		max-height: 68px;
+		object-fit: contain;
+		filter: grayscale(15%);
+		transition: filter 0.3s, transform 0.3s;
+	}
+
+	.parceiro-item:hover img {
+		filter: grayscale(0%);
+		transform: scale(1.05);
+	}
+
+	.parceiro-nome {
+		font-family: 'Montserrat', sans-serif;
+		font-weight: 700;
+		color: var(--azul);
+		font-size: 0.95rem;
+		text-align: center;
+	}
+
+	.btn-parceiro {
+		display: inline-block;
+		background-color: var(--azul);
+		color: var(--branco);
+		text-decoration: none;
+		font-family: 'Montserrat', sans-serif;
+		font-weight: 600;
+		font-size: 0.92rem;
+		padding: 0.85rem 1.8rem;
+		border-radius: 6px;
+		transition: background-color 0.25s, transform 0.2s;
+	}
+
+	.btn-parceiro:hover {
+		background-color: var(--azul-claro);
+		transform: translateY(-2px);
+	}
+
+	
+	  .ong-modal-overlay {
+		display: none; /* Oculto por padrão até o JS ativar */
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0, 0, 0, 0.75);
+		z-index: 9999;
+		justify-content: center;
+		align-items: center;
+		padding: 15px;
+		box-sizing: border-box;
+		animation: fadeIn 0.4s ease;
+	  }
+
+	  .ong-modal-container {
+		position: relative;
+		background: #fff;
+		border-radius: 12px;
+		max-width: 750px;
+		width: 100%;
+		overflow: hidden;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+	  }
+
+	  .ong-modal-close {
+		position: absolute;
+		top: 12px;
+		right: 15px;
+		background: rgba(0, 0, 0, 0.6);
+		color: #fff;
+		border: none;
+		border-radius: 50%;
+		width: 34px;
+		height: 34px;
+		font-size: 22px;
+		line-height: 1;
+		cursor: pointer;
+		z-index: 10;
+		transition: background 0.3s;
+	  }
+
+	  .ong-modal-close:hover {
+		background: #d32f2f;
+	  }
+
+	  .ong-slides-wrapper {
+		position: relative;
+		width: 100%;
+	  }
+
+	  .ong-slide {
+		display: none;
+		text-align: center;
+	  }
+
+	  .ong-slide.active {
+		display: block;
+		animation: fadeIn 0.5s ease;
+	  }
+
+	  .ong-slide img {
+		width: 100%;
+		height: auto;
+		max-height: 450px;
+		object-fit: cover;
+		display: block;
+	  }
+
+	  .ong-slide-caption {
+		padding: 15px 20px;
+		background: #ffffff;
+		color: #333;
+	  }
+
+	  .ong-slide-caption h3 {
+		margin: 0 0 5px 0;
+		font-size: 1.3rem;
+	  }
+
+	  .ong-slide-caption p {
+		margin: 0;
+		font-size: 0.95rem;
+		color: #666;
+	  }
+
+	  .ong-prev, .ong-next {
+		position: absolute;
+		top: 42%;
+		transform: translateY(-50%);
+		background: rgba(0, 0, 0, 0.5);
+		color: white;
+		border: none;
+		padding: 12px 16px;
+		cursor: pointer;
+		font-size: 18px;
+		border-radius: 4px;
+		transition: background 0.3s;
+	  }
+
+	  .ong-prev { left: 10px; }
+	  .ong-next { right: 10px; }
+
+	  .ong-prev:hover, .ong-next:hover {
+		background: rgba(0, 0, 0, 0.85);
+	  }
+
+	  .ong-dots {
+		text-align: center;
+		padding: 10px 0 15px 0;
+		background: #fff;
+	  }
+
+	  .ong-dot {
+		height: 11px;
+		width: 11px;
+		margin: 0 4px;
+		background-color: #bbb;
+		border-radius: 50%;
+		display: inline-block;
+		cursor: pointer;
+		transition: background-color 0.3s;
+	  }
+
+	  .ong-dot.active, .ong-dot:hover {
+		background-color: #2E7D32;
+	  }
+
+	  @keyframes fadeIn {
+		from { opacity: 0; }
+		to { opacity: 1; }
+	  }
+	  
+	  /* =========================================
+		   MENU LATERAL ESQUERDO AUTO-RECOLHÍVEL
+		 ========================================= */
+		.menu-lateral {
+			position: fixed;
+			top: 50%;
+			left: 0;
+			transform: translateY(-50%);
+			z-index: 997;
+			background-color: var(--azul);
+			border-radius: 0 12px 12px 0;
+			box-shadow: 4px 6px 20px rgba(27, 54, 93, 0.25);
+			width: 52px;
+			overflow: hidden;
+			transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+			border-right: 3px solid var(--laranja);
+		}
+
+		/* Expande ao passar o mouse (desktop) ou quando recebe a classe .expandido (toque/clique) */
+		.menu-lateral:hover,
+		.menu-lateral.expandido {
+			width: 225px;
+		}
+
+		.lateral-toggle {
+			width: 100%;
+			height: 44px;
+			background: rgba(255, 255, 255, 0.08);
+			border: none;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+			color: #FBD38D;
+			font-size: 1.15rem;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			padding-left: 16px;
+			transition: background-color 0.25s;
+		}
+
+		.lateral-toggle:hover {
+			background: rgba(255, 255, 255, 0.16);
+		}
+
+		.lateral-lista {
+			list-style: none;
+			padding: 0.4rem 0;
+		}
+
+		.lateral-lista li a {
+			display: flex;
+			align-items: center;
+			height: 46px;
+			padding: 0 14px;
+			color: var(--branco);
+			text-decoration: none;
+			font-family: 'Montserrat', sans-serif;
+			font-size: 0.86rem;
+			font-weight: 600;
+			white-space: nowrap;
+			transition: background-color 0.25s, padding-left 0.25s;
+		}
+
+		.lateral-lista li a:hover {
+			background-color: var(--azul-claro);
+			padding-left: 18px;
+		}
+
+		.lateral-lista li a.lat-destaque {
+			background-color: rgba(224, 122, 95, 0.22);
+			color: #FBD38D;
+		}
+
+		.lateral-lista li a.lat-destaque:hover {
+			background-color: var(--laranja);
+			color: var(--branco);
+		}
+
+		.lat-icone {
+			min-width: 24px;
+			font-size: 1.1rem;
+			text-align: center;
+			margin-right: 14px;
+		}
+
+		.lat-texto {
+			opacity: 0;
+			transition: opacity 0.25s ease;
+		}
+
+		.menu-lateral:hover .lat-texto,
+		.menu-lateral.expandido .lat-texto {
+			opacity: 1;
+		}
+
+		/* Ajuste para celular: fica mais compacto e sobe um pouco para não encostar nos apoiadores */
+		@media (max-width: 768px) {
+			.menu-lateral {
+				top: 42%;
+				width: 44px;
+			}
+			.menu-lateral.expandido {
+				width: 210px;
+			}
+			.lateral-toggle {
+				height: 38px;
+				padding-left: 13px;
+			}
+			.lateral-lista li a {
+				height: 42px;
+				padding: 0 10px;
+				font-size: 0.82rem;
+			}
+		}	  
+	</style>	
+	
+	<style>
+	/* =========================================
+	   LOGOTIPO DA ONG NO PLANO DE FUNDO (HERO)
+	   ========================================= */ 	
+	.hero {
+		position: relative !important;
+		overflow: hidden !important;
+	}
+	.hero .container {
+		position: relative !important;
+		z-index: 2 !important;
+	}
+	.hero-logo-moldura {
+		position: absolute !important;
+		top: 35% !important;
+		left: 52.5% !important;   /* Metade dos 5% cortados para manter o centro exato */
+		width: 80% !important;
+		height: 460px !important;
+		z-index: 1 !important;
+		pointer-events: none !important;
+		clip-path: inset(0% 5% 0% 0% round 20px) !important; /* Corte suave de 5% na direita */
+		transform: translate(-50%, -50%);
+		opacity: 0.16;
+		animation: pulsoLogoFundo 7s ease-in-out infinite !important;
+	}
+	.hero-logo-moldura img {
+		display: block !important;
+		width: 95% !important;
+		height: 100% !important;
+		max-width: none !important;
+		object-fit: fill !important;
+	}
+		
+	@media (max-width: 768px) {
+		.hero-logo-moldura {
+			top: 26% !important;        /* Sobe o logotipo para ficar exatamente atrás do título e do texto */
+			left: 52.5% !important;
+			width: 92% !important; /* Aproveita melhor a largura da tela do celular */
+			height: 320px !important; /* Devolve a altura proporcional para não parecer um botão */
+			clip-path: inset(0% 5% 0% 0% round 16px) !important;
+		}
+	}
+
+
+	@keyframes pulsoLogoFundo {
+		0%, 100% {
+			transform: translate(-50%, -50%) scale(1);
+			opacity: 0.13;
+		}
+		50% {
+			transform: translate(-50%, -50%) scale(1.04);
+			opacity: 0.19;
+		}
+	}
+
+    .hero .container p.hero-descricao {
+		color: #FDE68A !important; /* Amarelo dourado suave com alto contraste sobre o azul */
+		font-size: 1.15rem;
+		line-height: 1.65;
+		max-width: 720px;
+		margin-left: auto;
+		margin-right: auto;
+		text-shadow: 0 2px 6px rgba(0, 15, 40, 0.45); /* Dá nitidez sobre o logotipo ao fundo */
+	}
+	
+		
+	/* =========================================
+	   CORREÇÃO DO CABEÇALHO E MENU NO CELULAR
+	   ========================================= */
+	html, body {
+		max-width: 100%;
+		overflow-x: hidden; /* Impede que a página role para os lados no celular */
+	}
+
+	header {
+		width: 100%;
+		max-width: 100vw;
+		box-sizing: border-box;
+		left: 0;
+		right: 0;
+	}
+
+	.nav-container {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 12px 16px;
+		box-sizing: border-box; /* Faz o padding contar por dentro, sem estourar os 100% */
+	}
+
+	@media (max-width: 768px) {
+		.nav-container {
+			padding: 10px 15px;
+			gap: 8px;
+		}
+
+		.logo {
+			font-size: 1.15rem;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			max-width: calc(100% - 54px);
+		}
+
+		/* Restaura o botão transparente com os 3 traços horizontais abóbora */
+		.menu-toggle {
+			display: flex !important;
+			flex-direction: column !important;
+			justify-content: center !important;
+			align-items: center !important;
+			gap: 5px !important;              /* Espaçamento entre os 3 traços */
+			flex-shrink: 0 !important;
+			width: 42px !important;
+			height: 42px !important;
+			margin-left: auto !important;
+			background: transparent !important; /* Remove o quadrado preto/cinza */
+			border: none !important;            /* Remove a borda padrão de botão */
+			padding: 6px !important;
+			cursor: pointer;
+		}
+
+		/* Estiliza cada um dos 3 traços horizontais na cor abóbora */
+		.menu-toggle span {
+			display: block !important;
+			width: 26px !important;
+			height: 3px !important;
+			background-color: #FF6B00 !important; /* Cor abóbora vibrante de alto destaque */
+			border-radius: 3px !important;
+			transition: all 0.3s ease;
+		}
+
+		#navMenu {
+			width: 100%;
+			max-width: 100vw;
+			left: 0;
+			right: 0;
+			box-sizing: border-box;
+		}
+	}
+
+
+	.hero .container span.hero-tag {
+		display: inline-block;
+		position: relative;
+		top: -55px; /* Sobe o selo sem puxar os textos de baixo (ajuste para -30px se quiser subir mais) */
+		background-color: rgba(255, 255, 255, 0.92) !important;
+		color: #D90429 !important;
+		font-weight: 800;
+		letter-spacing: 0.6px;
+		text-transform: uppercase;
+		padding: 6px 18px;
+		border-radius: 50px;
+		border: 2px solid #D90429;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+	}
+
+    /* =========================================
+	   CORREÇÃO DA SEÇÃO ENTRE EM CONTATO
+	   ========================================= */
+
+	/* No Desktop: iguala a altura dos dois cards e faz o mapa preencher o espaço restante */
+	@media (min-width: 769px) {
+		#contato .grid-2 {
+			align-items: stretch; /* Garante que os dois cards tenham exatamente a mesma altura */
+		}
+
+		#contato .contato-card {
+			display: flex;
+			flex-direction: column;
+		}
+
+		/* Faz a caixa que envolve o iframe crescer até alinhar com o card vizinho */
+		#contato .contato-card > div:has(iframe) {
+			flex-grow: 1;
+			display: flex;
+			flex-direction: column;
+			margin-bottom: 1rem;
+		}
+
+		#contato iframe {
+			width: 100%;
+			height: 100%;
+			min-height: 360px; /* Garante boa altura mínima para o mapa */
+			flex-grow: 1;
+		}
+	}
+
+
+	/* No Celular: aplica o ajuste completo de largura e empilhamento */
+	@media (max-width: 768px) {
+		#contato,
+		#contato .container,
+		#contato .grid-2,
+		#contato .contato-card {
+			width: 100% !important;
+			max-width: 100% !important;
+			margin-left: 0 !important;
+			margin-right: 0 !important;
+			box-sizing: border-box !important;
+		}
+
+		#contato .grid-2,
+		#doar .grid-2 {
+			display: grid !important;
+			grid-template-columns: 1fr !important;
+			gap: 1.5rem !important;
+		}
+
+		#contato .contato-card {
+			padding: 1.25rem !important;
+			overflow: hidden;
+		}
+
+		#contato iframe {
+			width: 100% !important;
+			max-width: 100% !important;
+			height: 250px !important;
+		}
+
+		#contato .form-contato input,
+		#contato .form-contato textarea,
+		#contato .form-contato button,
+		#contato .btn-wpp,
+		#contato .btn-email {
+			width: 100% !important;
+			max-width: 100% !important;
+			box-sizing: border-box !important;
+		}
+
+		#contato .link-texto {
+			word-break: break-word;
+			overflow-wrap: anywhere;
+		}
+
+		#contato .rota-botoes {
+			display: flex !important;
+			flex-direction: column !important;
+			gap: 0.75rem !important;
+			width: 100% !important;
+		}
+
+		#contato .rota-botoes .btn-rota {
+			width: 100% !important;
+			text-align: center;
+			box-sizing: border-box !important;
+		}
+	}
+
+	/* =========================================
+	   AJUSTE DO BOTÃO VOLTAR AO TOPO (NETLIFY)
+	   ========================================= */
+	#btnTopo,
+	.btn-topo {
+		position: fixed !important;
+		bottom: 75px !important;  /* Sobe o botão para ficar acima do ícone da Netlify */
+		right: 22px !important;   /* Mantém alinhado no canto direito */
+		z-index: 99999 !important; /* Garante que fique na camada mais alta da tela */
+	}
+
+	@media (max-width: 768px) {
+		#btnTopo,
+		.btn-topo {
+			bottom: 70px !important;
+			right: 16px !important;
+		}
+	}
+
+  </style>	
+      
+  <style>
+  /* =========================================
+	 CORREÇÃO DA SEÇÃO NOSSOS PROJETOS E AÇÕES
+	 ========================================= */
+	 
+	/* Centraliza a tag de categoria (.tag-evento) e o título (h3) apenas nesta seção */
+	#projetos .cards-grid .projeto-info {
+		text-align: center;		
+	}
+
+	/* Justifica apenas o texto descritivo dentro desta seção */
+	#projetos .cards-grid .projeto-info p {
+		text-align: justify;
+		hyphens: auto;
+	}
+
+	/* Impede a quebra de linha no título "Ação Comunitária e Acolhimento" (2º card principal) */
+	#projetos .container > .cards-grid .projeto-card:nth-child(2) .projeto-info h3 {
+		white-space: nowrap;
+	}
+
+	/* Tratamento responsivo para Smartphones */
+	@media (max-width: 480px) {
+		#projetos .container > .cards-grid .projeto-card:nth-child(2) .projeto-info h3 {
+			white-space: normal;
+		}
+	}  
+  </style>
+
+  
+  <style>
+  /* =========================================
+   CORREÇÃO DA SEÇÃO QUEM SOMOS
+   ========================================= */
+	#quem-somos p {
+		text-align: justify;
+		hyphens: auto;
+	}
+  
+  /* =========================================
+   ALINHAMENTO DE MARGEM - QUEM SOMOS (MOBILE)
+   ========================================= */
+	@media (max-width: 768px) {
+		#quem-somos .container {
+			/* 44px do menu lateral + 12px de respiro = 56px */
+			padding-left: 46px;
+			padding-right: 20px;
+		}
+		
+		/* Recua apenas o título e subtítulo de [Pilares de Atuação] na mesma linha, sem espremer os cards */
+		#atuacao .section-title,
+		#atuacao .section-subtitle {
+			padding-left: 26px; /* Soma-se aos ~20px padrão do .container para atingir os mesmos 56px */
+			padding-right: 10px;
+		}	
+		
+		/* Recua apenas o título e subtítulo de [Nossos Projetos e Ações] na mesma linha, sem espremer os cards */
+		#projetos .section-title,
+		#projetos .section-subtitle {
+			padding-left: 26px; /* Soma-se aos ~20px padrão do .container para atingir os mesmos 56px */
+			padding-right: 10px;
+		}
+				
+		/* Recua apenas o título e subtítulo de [Nossos Parceiros e Apoiadores] na mesma linha, sem espremer os cards */
+		#parceiros .section-title,
+		#parceiros .section-subtitle, .section-mine-subtitle {
+			padding-left: 26px; /* Soma-se aos ~20px padrão do .container para atingir os mesmos 56px */
+			padding-right: 10px;
+		}
+		
+	}
+  
+  /* =========================================
+   CORREÇÃO DA SEÇÃO PILARES DE ATUAÇÃO
+   ========================================= */
+	#atuacao .cards-grid .card p {
+		text-align: justify;
+		hyphens: auto;
+	}
+
+  /* =========================================
+     CORREÇÃO DA SEÇÃO EVENTOS E CURSOS
+     ========================================= */
+     
+    /* Mantém o comportamento padrão nas outras seções e aplica 4 colunas apenas aqui */
+	#eventos-cursos .cards-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1.5rem;
+	}
+
+    /* Centraliza a tag de categoria (.tag-evento) e o título (h3) apenas nesta seção */
+	#eventos-cursos .cards-grid .projeto-info {
+		text-align: center;
+	}
+
+	/* Justifica apenas o texto descritivo dentro desta seção */
+	#eventos-cursos .cards-grid .projeto-info p {
+		text-align: justify;
+		hyphens: auto;
+	}
+
+	/* Ajuste para tablets apenas nesta seção (2 colunas) */
+	@media (max-width: 1024px) {
+		#eventos-cursos .cards-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	/* Ajuste para celulares apenas nesta seção (1 coluna) */
+	@media (max-width: 600px) {
+		#eventos-cursos .cards-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+   /* =========================================
+   CORREÇÃO DA SEÇÃO DE ATUAÇÃO
+   ========================================= */
+	#atuacao .section-subtitle {
+		text-align: justify;
+		hyphens: auto;
+	}
+
+   /* =========================================
+   CORREÇÃO DA SEÇÃO PROJETOS E AÇÕES
+   ========================================= */
+	#projetos .section-subtitle {
+		text-align: justify;
+		hyphens: auto;
+	}
+
+   /* =========================================
+   CORREÇÃO DA SEÇÃO PARCEIROS E APOIADORES
+   ========================================= */
+	#parceiros .section-subtitle {
+		text-align: justify;
+		hyphens: auto;
+	}
+    
+  /* =========================================
+   CORREÇÃO DA SEÇÃO AÇÕES E VÍDEOS 
+   ========================================= */	
+	#acoes-videos .section-subtitle {
+		text-align: justify;
+		hyphens: auto;
+	}		
+	
+	/* =========================================
+	   CORREÇÃO DA SEÇÃO DOAÇÃO
+	   ========================================= */
+	#doar .section-title-secundario {
+		text-align: justify;
+		hyphens: auto;
+	}
+
+    /* =========================================
+	   CORREÇÃO DA SEÇÃO CONTATOS
+	   ========================================= */
+	#contato .section-title-secundario {
+		text-align: justify;
+		hyphens: auto;
+	}
+
+  </style>
+  
+<style>
+  /* =========================================
+   CORREÇÃO DA MARGEM - SEÇÃO HERO (BANNER)
+   ========================================= */
+
+	/* Ajuste para Desktop (52px do menu lateral + 16px de respiro) */
+	@media (min-width: 769px) {
+		.hero .container {
+			padding-left: 68px;
+		}
+	}
+
+	/* Ajuste para Celular (44px do menu lateral + 12px de respiro) */
+	@media (max-width: 768px) {
+		.hero .container {
+			padding-left: 46px;
+			padding-right: 20px;
+		}
+	}
+	
+   /* =========================================
+   ALINHAMENTO HERO DESCRIÇÃO (APENAS MOBILE)
+   ========================================= */
+	@media (max-width: 768px) {
+		.hero .hero-descricao {
+			text-align: justify;
+			hyphens: auto;
+		}
+	}
+	
+ </style>  
+ 
+ <style>
+  /* =========================================
+   SEÇÃO GALERIA DE VÍDEOS (VERTICAL 9:16)
+   ========================================= */		
+	/* Centraliza a tag de categoria e o título nos cards de vídeo */
+	#acoes-videos .projeto-info {
+		text-align: center;
+	}
+
+	/* Justifica os textos descritivos dos vídeos */
+	#acoes-videos .projeto-info p {
+		text-align: justify;
+		hyphens: auto;
+	}
+
+	#acoes-videos .videos-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
+	}
+
+	/* Proporção vertical nativa de Smartphone (9:16) */
+	#acoes-videos .video-wrapper {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 9 / 16;
+		max-height: 460px; /* Mantém uma altura elegante no desktop */
+		background-color: #0f172a;
+	}
+
+	#acoes-videos .video-wrapper video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	/* Responsividade para Tablets e Celulares */
+	@media (max-width: 992px) {
+		#acoes-videos .videos-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 600px) {
+		#acoes-videos .videos-grid {
+			grid-template-columns: 1fr;
+		}
+
+		#acoes-videos .video-wrapper {
+			max-height: 500px;
+		}
+	}	
+  
+ </style>
+ 
+ <style> 
+ /* =========================================
+   CORREÇÃO DEFINITIVA - TÍTULOS EVENTOS E CURSOS
+   ========================================= */
+
+	/* No computador e tablet: permite que o título quebre linha normalmente para nunca cortar */
+	#eventos-cursos .cards-grid .projeto-info h3 {
+		white-space: normal !important;
+		word-wrap: break-word;
+		font-size: 1.05rem; /* Mantém todos os 4 títulos com o mesmo tamanho visual */
+	}
+
+	/* Apenas no Smartphone (1 coluna larga): mantém os títulos em 1 linha única */
+	@media (max-width: 600px) {
+		#eventos-cursos .cards-grid .projeto-card:nth-child(1) .projeto-info h3,
+		#eventos-cursos .cards-grid .projeto-card:nth-child(4) .projeto-info h3 {
+			white-space: nowrap !important;
+			font-size: clamp(0.88rem, 4vw, 1.15rem) !important;
+		}
+	}
+ </style>
+ 
+</head>
+<body>    
+   
+   <header>
+    <div class="nav-container">
+        <a href="#" class="logo">ABAA <span>Amor e Ação</span></a>
+        
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="navMenu">
+            <ul>
+                <li><a href="#quem-somos">Quem Somos</a></li>
+                <li><a href="#atuacao">Atuação</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#eventos-cursos">Eventos e Cursos</a></li>
+				<li><a href="#acoes-videos">Vídeos</a></li>
+				<li><a href="#parceiros">Parceiros e Apoiadores</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="#doar" class="btn-nav">Quero Doar</a></li>
+            </ul>
+        </nav>
+    </div>
+   </header>
+   
+   <!-- MENU LATERAL RETRÁTIL (5 ITENS ABAA) -->
+	<aside class="menu-lateral" id="menuLateral" aria-label="Acesso rápido">
+		<button class="lateral-toggle" id="lateralToggle" title="Abrir/Recolher menu rápido">
+			<span>☰</span>
+		</button>
+		<ul class="lateral-lista">
+			<li>
+				<a href="#quem-somos">
+					<span class="lat-icone">🏛️</span>
+					<span class="lat-texto">Quem Somos</span>
+				</a>
+			</li>
+			<li>
+				<a href="#atuacao">
+					<span class="lat-icone">🤝</span>
+					<span class="lat-texto">Pilares de Atuação</span>
+				</a>
+			</li>
+			<li>
+				<a href="#projetos">
+					<span class="lat-icone">📦</span>
+					<span class="lat-texto">Projetos e Ações</span>
+				</a>
+			</li>
+			<li>
+				<a href="#eventos-cursos">
+					<span class="lat-icone">🎓</span>
+					<span class="lat-texto">Eventos e Cursos</span>
+				</a>
+			</li>
+			<li>
+				<a href="#acoes-videos">
+					<span class="lat-icone">🎬</span>
+					<span class="lat-texto">Ações em Vídeo</span>
+				</a>
+			</li>
+			<li>
+				<a href="#parceiros">					
+					<span class="lat-icone">✨</span>
+					<span class="lat-texto">Parceiros e Apoiadores</span>
+				</a>
+			</li>
+			<li>
+				<a href="#contato">
+					<span class="lat-icone">📞</span>
+					<span class="lat-texto">Contato</span>
+				</a>
+			</li>
+			<li>
+				<a href="#doar" class="lat-destaque">					
+					<span class="lat-icone">🎗️</span>
+					<span class="lat-texto">Quero Doar</span>
+				</a>
+			</li>
+		</ul>
+	</aside>
+
+   
+   <!-- Estrutura do Modal Flutuante -->
+	<div id="ong-modal-overlay" class="ong-modal-overlay">
+	  <div class="ong-modal-container">
+		<!-- Botão de Fechar -->
+		<button id="ong-modal-close" class="ong-modal-close" aria-label="Fechar">&times;</button>
+		
+		<!-- Container dos Slides -->
+		<div class="ong-slides-wrapper">
+		  <!-- Slide 1 -->
+		  <div class="ong-slide active">
+			<img src="images/campanha01.jpg" alt="Campanha 1">
+			<div class="ong-slide-caption">
+			  <h3>Ajude nossa causa</h3>
+			  <p>Sua doação transforma vidas todos os dias.</p>
+			</div>
+		  </div>
+
+		  <!-- Slide 2 -->
+		  <div class="ong-slide">
+			<img src="images/campanha02.jpg" alt="Campanha 2">
+			<div class="ong-slide-caption">
+			  <h3>Seja um voluntário</h3>
+			  <p>Junte-se à nossa equipe neste final de semana.</p>
+			</div>
+		  </div>
+
+		  <!-- Slide 3 -->
+		  <div class="ong-slide">
+			<img src="images/campanha03.jpg" alt="Campanha 3">
+			<div class="ong-slide-caption">
+			  <h3>ASSOCIAÇÃO BENEFICENTE GRUPO AMOR E AÇÃO (ABAA)</h3>
+			  <p>Transformando Vidas e Pessoas</p>
+			</div>
+		  </div>
+
+		  <!-- Setas de Navegação -->
+		  <button class="ong-prev" onclick="mudarSlide(-1)">&#10094;</button>
+		  <button class="ong-next" onclick="mudarSlide(1)">&#10095;</button>
+		</div>
+
+		<!-- Indicadores (Bolinhas) -->
+		<div class="ong-dots">
+		  <span class="ong-dot active" onclick="irParaSlide(0)"></span>
+		  <span class="ong-dot" onclick="irParaSlide(1)"></span>
+		  <span class="ong-dot" onclick="irParaSlide(2)"></span>
+		</div>
+	  </div>
+	</div>
+	
+	<section class="hero">
+		<!-- Logotipo da ABAA no plano de fundo -->		
+		<!-- Moldura que garante os 4 cantos arredondados -->
+		<div class="hero-logo-moldura">
+			<img src="images/logotipo_abaa.png" alt="Logotipo ABAA" onerror="this.parentElement.style.display='none'">
+		</div>		
+		
+		<div class="container">
+			<span class="hero-tag">Filantropia • Fé • Transformação Social</span>			
+			<br>
+			<h1>Transformando vidas através do Amor, da Fé e da Ação</h1>
+			<p class="hero-descricao">Acolhemos famílias e pessoas em situação de vulnerabilidade em Salvador - (BA), promovendo o bem-estar social, a capacitação e o fortalecimento espiritual.</p>			
+			<br>
+			<div class="hero-botoes">
+				<a href="#doar" class="btn-hero">Quero Fazer uma Doação</a>
+				<a href="#projetos" class="btn-hero-sec">Conheça Nossos Projetos</a>
+			</div>
+            
+			<div class="hero-destaques">
+				<div>
+					<strong>Apoio Integral</strong>
+					<span>Assistência social e alimentar às famílias</span>
+				</div>
+				<div>
+					<strong>Capacitação</strong>
+					<span>Cursos, oficinas e eventos comunitários</span>
+				</div>
+				<div>
+					<strong>100% Filantrópica</strong>
+					<span>Sem fins lucrativos ou vínculo partidário</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+    <section id="quem-somos">
+        <div class="container grid-2">		   
+            <div>
+                <span class="badge">Entidade Sem Fins Lucrativos</span>
+                <h2 style="margin-bottom: 1rem;">Associação Beneficente Amor e Ação</h2>
+                <p style="margin-bottom: 1rem; color: var(--suave);">A <strong>ABAA</strong> é uma organização filantrópica de natureza religiosa e sem qualquer finalidade político-partidária. Acreditamos que a verdadeira fé se manifesta através do cuidado prático e acolhedor ao próximo.</p>
+                <p style="color: var(--suave);">Nossa missão é estender a mão às famílias e pessoas carentes, oferecendo suporte material para a dignidade humana, fortalecimento espiritual e confiança para superar desafios.</p>
+            </div>
+            <div>
+                <img class="sobre-img" src="images/acao5.jpg" onerror="this.src='https://unsplash.com'" alt="Voluntários em ação social">
+            </div>
+        </div>
+    </section>
+
+    <section id="atuacao" class="bg-claro">
+        <div class="container">
+            <h2 class="section-title">Nossos Pilares de Atuação</h2>
+            <p class="section-subtitle">Trabalhamos de forma integral para cuidar do corpo, da mente e do espírito de quem mais precisa.</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Apoio às Famílias</h3>
+                    <p>Assistência direta a famílias e pessoas carentes com arrecadação e distribuição de alimentos, roupas e itens essenciais.</p>
+                </div>
+                <div class="card">
+                    <h3>Bem-Estar Social</h3>
+                    <p>Promoção de atividades filantrópicas e ações comunitárias que visam a inclusão, a dignidade e a qualidade de vida.</p>
+                </div>
+                <div class="card">
+                    <h3>Fortalecimento da Fé</h3>
+                    <p>Acolhimento emocional e espiritual, levando mensagens de paz, esperança e renovando a confiança no futuro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos">
+        <div class="container">
+            <h2 class="section-title">Nossos Projetos e Ações</h2>
+            <p class="section-subtitle">Conheça algumas das iniciativas realizadas pela ABAA com o apoio de voluntários e doadores.</p>
+            <div class="cards-grid">
+                <div class="projeto-card">
+                    <img src="images/acao1.jpg" onerror="this.src='https://unsplash.com'" alt="Entrega de cestas básicas">
+                    <div class="projeto-info">
+                        <h3>Distribuição de Cestas Básicas</h3>
+                        <p>Arrecadação e entrega mensal de alimentos para famílias cadastradas em situação de vulnerabilidade social.</p>
+                    </div>
+                </div>
+                <div class="projeto-card">
+                    <img src="images/acao2.jpg" onerror="this.src='https://unsplash.com'" alt="Ação comunitária e acolhimento">
+                    <div class="projeto-info">
+                        <h3>Ação Comunitária e Acolhimento</h3>
+                        <p>Encontros de apoio emocional, fortalecimento da fé e orientação social para moradores da comunidade.</p>
+                    </div>
+                </div>
+                <div class="projeto-card">
+                    <img src="images/acao3.jpg" onerror="this.src='https://unsplash.com'" alt="Campanha solidária">
+                    <div class="projeto-info">
+                        <h3>Campanhas Solidárias</h3>
+                        <p>Doação de roupas, agasalhos, brinquedos e kits de higiene em datas especiais e emergências.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBSEÇÃO: EVENTOS E CURSOS -->
+            <div id="eventos-cursos">
+                <h3 class="subtitulo-area">Eventos e Cursos</h3>
+                <p class="section-subtitle" style="margin-bottom: 2rem;">Atividades educativas, oficinas de geração de renda e encontros promovidos para a comunidade.</p>
+                <div class="cards-grid">
+                    <div class="projeto-card">
+                        <img src="images/evento1.jpg" onerror="this.src='https://unsplash.com'" alt="Cursos de capacitação">
+                        <div class="projeto-info">
+                            <span class="tag-evento">Oficinas</span>
+                            <h3>Oficinas de Capacitação e Renda</h3>
+                            <p>Cursos práticos voltados ao desenvolvimento de habilidades profissionais e geração de renda para famílias.</p>
+                        </div>
+                    </div>
+                    <div class="projeto-card">
+                        <img src="images/evento2.jpg" onerror="this.src='https://unsplash.com'" alt="Encontros de fé e família">
+                        <div class="projeto-info">
+                            <span class="tag-evento">Eventos</span>
+                            <h3>Encontros de Fé e Família</h3>
+                            <p>Momentos de integração comunitária, palestras educativas e fortalecimento espiritual com preces e afirmações positivas em reuniões abertas a todos.</p>
+                        </div>
+                    </div>
+                    <div class="projeto-card">
+                        <img src="images/evento3.jpg" onerror="this.src='https://unsplash.com'" alt="Atividades educativas">
+                        <div class="projeto-info">
+                            <span class="tag-evento">Voluntariado</span>
+                            <h3>Apoio Educativo e Cidadania</h3>
+                            <p>Atividades de reforço escolar, orientação cidadã e inclusão digital para jovens e adultos.</p>
+                        </div>
+                    </div>
+					<div class="projeto-card">
+                        <img src="images/evento4.jpg" onerror="this.src='https://unsplash.com'" alt="Atividades educativas">
+                        <div class="projeto-info">
+                            <span class="tag-evento">Educação</span>
+                            <h3>Auxílio Pedagógico para Crianças</h3>
+                            <p>Acompanhamento pedagógico voluntário para apoiar crianças nas tarefas diárias, incentivando a leitura e o prazer de aprender.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- SUBSEÇÃO: AÇÕES EM VÍDEO (NOVO BLOCO INTEGRADO) -->
+            <div id="acoes-videos" style="margin-top: 3.5rem;">
+                <h3 class="subtitulo-area">Nossas Ações em Vídeo</h3>
+                <p class="section-subtitle" style="margin-bottom: 2rem;">Acompanhe de perto alguns momentos marcantes das nossas entregas, oficinas e encontros comunitários.</p>
+                
+                <div class="videos-grid">
+                    <!-- Vídeo 1 -->
+                    <div class="projeto-card video-card">
+                        <div class="video-wrapper">
+                            <video controls playsinline preload="metadata" poster="images/capa_video_abaa_01.jpg">
+                                <source src="videos/video_abaa_01.mp4" type="video/mp4">
+                                Seu navegador não suporta a reprodução de vídeos.
+                            </video>
+                        </div>
+                        <div class="projeto-info">
+                            <span class="tag-evento">Ação Social</span>
+                            <h3>Entrega de Cestas Básicas</h3>
+                            <p>Registros da nossa equipe voluntária levando alimento e esperança para famílias cadastradas na comunidade.</p>
+                        </div>
+                    </div>
+
+                    <!-- Vídeo 2 -->
+                    <div class="projeto-card video-card">
+                        <div class="video-wrapper">
+                            <video controls playsinline preload="metadata" poster="images/capa_video_abaa_02.jpg">
+                                <source src="videos/video_abaa_02.mp4" type="video/mp4">
+                                Seu navegador não suporta a reprodução de vídeos.
+                            </video>
+                        </div>
+                        <div class="projeto-info">
+                            <span class="tag-evento">Educação</span>
+                            <h3>Reforço Escolar Infantil</h3>
+                            <p>Voluntários dedicados ao reforço escolar e a vivências educativas que transformam a rotina das crianças atendidas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Vídeo 3 -->
+                    <div class="projeto-card video-card">
+                        <div class="video-wrapper">
+                            <video controls playsinline preload="metadata" poster="images/capa_video_abaa_03.jpg">
+                                <source src="videos/video_abaa_03.mp4" type="video/mp4">
+                                Seu navegador não suporta a reprodução de vídeos.
+                            </video>
+                        </div>
+                        <div class="projeto-info">
+                            <span class="tag-evento">Integração</span>
+                            <h3>Círculos de Fé e Comunidade</h3>
+                            <p>Momentos de acolhimento, oração e integração comunitária realizados em nossos encontros abertos ao público.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+			
+        </div>
+    </section>
+	
+	<section id="parceiros" class="bg-claro">
+        <div class="container">
+            <h2 class="section-title">Nossos Parceiros e Apoiadores</h2>
+            <p class="section-subtitle">Empresas Públicas, bem como Privadas, Programas de Governo Estadual/Municipal, Instituições,  além de amigos voluntários que caminham conosco e tornam possível a continuidade das ações sociais da ABAA.</p>
+            
+            <div class="parceiros-grid">
+                <div class="parceiro-item">
+                    <img src="images/logo01.png" alt="Parceiro 1" loading="lazy" onerror="this.outerHTML='<span class=\'parceiro-nome\'>Parceiro 1</span>'">
+                </div>
+                <div class="parceiro-item">
+                    <img src="images/logo02.png" alt="Parceiro 2" loading="lazy" onerror="this.outerHTML='<span class=\'parceiro-nome\'>Parceiro 2</span>'">
+                </div>
+                <div class="parceiro-item">
+                    <img src="images/logo01.png" alt="Parceiro 3" loading="lazy" onerror="this.outerHTML='<span class=\'parceiro-nome\'>Parceiro 3</span>'">
+                </div>
+                <div class="parceiro-item">
+                    <img src="images/logo02.png" alt="Parceiro 4" loading="lazy" onerror="this.outerHTML='<span class=\'parceiro-nome\'>Parceiro 4</span>'">
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <p class="section-mine-subtitle" style="color: var(--suave); margin-bottom: 1rem; font-size: 0.95rem;">Sua empresa ou instituição também quer apoiar essa causa?</p>
+                <a href="#contato" class="btn-parceiro">Seja um Parceiro da ABAA</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="doar" class="bg-claro">
+        <div class="container">
+            <div class="doacao-box grid-2">
+                <div>
+                    <h2>Sua doação transforma realidades</h2>
+                    <p class="section-title-secundario" style="color: #CBD5E0;">Cada contribuição nos ajuda a manter nossos projetos ativos e a alcançar mais famílias.</p>
+                    <div class="dados-bancarios">
+                        <p><strong>Favorecido:</strong> Associação Beneficente Amor e Ação (ABAA)</p>
+                        <p><strong>CNPJ:</strong> 40.480.345/0001-04</p>
+                        <p><strong>Banco:</strong> Caixa Econômica Federal (104)</p>
+                        <p><strong>Agência:</strong> 104 | <strong>Conta Corrente:</strong> 03005132-0</p>
+                    </div>
+                </div>
+                
+				<div class="pix-card">
+					<h3>Doe rápido via Pix</h3>
+					<p style="font-size: 0.9rem; color: var(--suave); margin-top: 0.5rem;">Aponte a câmera do celular ou copie a chave CNPJ:</p>
+					
+					<img src="images/qrcode_pix.png" alt="QR Code Pix ABAA" loading="lazy" 
+						 style="width: 165px; height: 165px; margin: 1rem auto 0.2rem; display: block; border: 1px solid #E2E8F0; border-radius: 8px; padding: 6px;"
+						 onerror="this.style.display='none'">
+
+					<div class="chave-pix" id="chavePix">40480345000104</div>
+					<button class="btn-copiar" onclick="copiarPix()">Copiar Chave Pix</button>
+					<p class="feedback" id="msgCopiado">✓ Chave Pix copiada com sucesso!</p>
+				</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <p class="section-subtitle">Quer ser voluntário, fazer uma parceria ou precisa de apoio? Fale conosco.</p>
+            <div class="grid-2">
+                <div class="contato-card">
+                    <h3>Atendimento e Telefones</h3>
+                    <p class="section-title-secundario">Converse diretamente com nossa equipe para tirar dúvidas, agendar doações físicas ou participar das ações.</p>
+                    <p><strong>Telefones:</strong><br>+55 (71) 99643-8386<br>+55 (71) 98644-3028<br>+55 (71) 99653-4590</p> 				
+                    <a id="botao-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-wpp">Falar no WhatsApp</a>
+					<br>
+					
+					<div class="form-divider"><span>ou envie uma mensagem por e-mail</span></div>
+
+					    <form id="formContato" class="form-contato" method="POST" novalidate>
+							<input type="hidden" name="_subject" value="Novo contato pelo site da ABAA">
+							<input type="hidden" name="_captcha" value="false">
+							<input type="hidden" name="_template" value="table">
+
+							<input type="text" id="campoNome" name="Nome" placeholder="Seu nome completo" required>
+							<input type="email" id="campoEmail" name="Email" placeholder="Seu e-mail para resposta" required>
+							<textarea id="campoMensagem" name="Mensagem" rows="3" placeholder="Como podemos ajudar ou como gostaria de colaborar?" required></textarea>
+							
+							<button type="submit" class="btn-enviar-form" id="btnEnviarForm">Enviar Mensagem</button>
+							<p class="feedback-erro" id="msgFormErro"></p>
+							<p class="feedback" id="msgFormEnviado">✓ Mensagem enviada! Em breve responderemos.</p>
+						</form>
+
+										
+					<div class="form-divider"><span>ou se preferir por e-mail</span></div>
+					
+					<a id="botao-email" href="#" class="btn-email">Enviar E-mail para a ABAA</a>
+                </div>                
+				<div class="contato-card">
+					<h3>Nossa Localização</h3>
+					<p><strong>Endereço:</strong><br>Avenida Edgar Santos, 2005 - Bairro: Narandiba<br>Salvador - BA | CEP: 41.192-005</p>
+					<p><strong>E-mails:</strong><br>
+						<a class="link-texto" href="mailto:amoreacao@protonmail.com">amoreacao@protonmail.com</a><br>
+						<a class="link-texto" href="mailto:amoreacao@terra.com.br">amoreacao@terra.com.br</a>
+					</p>
+					<div style="margin-top: 1rem; border-radius: 8px; overflow: hidden; border: 1px solid #E2E8F0;">						
+						<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.2589447035352!2d-38.451269524034785!3d-12.955275259482871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7161a8ca5bf9709%3A0xfaa3f81828cea4a7!2sAv.%20Edgard%20Santos%2C%202005%20-%20Narandiba%2C%20Salvador%20-%20BA%2C%2041180-790!5e0!3m2!1spt-BR!2sbr!4v1796339599568!5m2!1spt-BR!2sbr" 
+						        width="600" 
+								height="450" 
+								style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+						</iframe>
+					</div>
+					<div class="rota-botoes">
+						<a id="btn-maps" href="#" target="_blank" rel="noopener noreferrer" class="btn-rota btn-maps">Abrir no Google Maps</a>
+						<a id="btn-waze" href="#" target="_blank" rel="noopener noreferrer" class="btn-rota btn-waze">Abrir no Waze</a>
+					</div>
+				</div>
+
+            </div>
+        </div>
+    </section>
+	
+    <button id="btnTopo" class="btn-topo" onclick="voltarAoTopo()" title="Voltar ao topo">&#8593;</button>
+	
+    <footer>
+        <div class="container">
+            <p><strong>ABAA - Associação Beneficente Amor e Ação</strong></p>
+            <p>CNPJ: 40.480.345/0001-04 | Entidade Filantrópica Sem Fins Lucrativos e Sem Vínculo Político-Partidário</p>
+            <p style="margin-top: 1rem; font-size: 0.8rem;">&copy; 2026 ABAA. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function copiarPix() {
+            const chave = document.getElementById("chavePix").innerText;
+            navigator.clipboard.writeText(chave).then(() => {
+                const msg = document.getElementById("msgCopiado");
+                msg.style.display = "block";
+                setTimeout(() => { msg.style.display = "none"; }, 3000);
+            });
+        }
+		
+		// Monta o link do WhatsApp com segurança
+		const ddi = "55";
+		const ddd = "71";
+		const numero = "99643" + "8386";
+		const mensagem = "Olá! Gostaria de mais informações sobre a ABAA.";
+
+		const btnWpp = document.getElementById("botao-whatsapp");
+		if (btnWpp) {
+		    const baseUrl = "https://wa.me";
+            const telefoneCompleto = ddi + ddd + numero;
+            btnWpp.href = baseUrl + "/" + telefoneCompleto + "?text=" + encodeURIComponent(mensagem);						
+			}
+		
+		// Controla a exibição do botão Voltar ao Topo
+		const btnTopo = document.getElementById("btnTopo");
+
+		window.addEventListener("scroll", function() {
+			if (window.scrollY > 350) {
+				btnTopo.style.display = "flex";
+			} else {
+				btnTopo.style.display = "none";
+			}
+		});
+
+		function voltarAoTopo() {
+			window.scrollTo({
+				top: 0,
+				behavior: "smooth"
+			});
+		}
+		
+		// Efeito Scroll Reveal automático nos cartões e seções
+		//const elementosAnimados = document.querySelectorAll('.card, .projeto-card, .contato-card, .doacao-box, .sobre-img');
+		const elementosAnimados = document.querySelectorAll('.card, .projeto-card, .parceiro-item, .contato-card, .doacao-box, .sobre-img');
+
+
+		elementosAnimados.forEach((el) => {
+			el.classList.add('revelar');
+		});
+
+		const observadorScroll = new IntersectionObserver((entradas) => {
+			entradas.forEach((entrada, index) => {
+				if (entrada.isIntersecting) {
+					// Cria um leve atraso em cascata entre cartões lado a lado
+					setTimeout(() => {
+						entrada.target.classList.add('ativo');
+					}, index * 120);
+					observadorScroll.unobserve(entrada.target);
+				}
+			});
+		}, {
+			threshold: 0.12 // Dispara quando 12% do elemento aparece na tela
+		});
+
+		elementosAnimados.forEach((el) => {
+			observadorScroll.observe(el);
+		});
+
+        // =========================================
+		// SCRIPT FLUTUANTE DE APOIADORES DA ABAA
+		// =========================================
+		const LISTA_APOIADORES = [
+			{ nome: "Apoiador 1", imagem: "images/logo01.png" },
+			{ nome: "Apoiador 2", imagem: "images/logo02.png" },
+			{ nome: "Apoiador 3", imagem: "images/logo01.png" },
+			{ nome: "Apoiador 4", imagem: "images/logo02.png" }
+		];
+		
+
+        function iniciarApoiadoresFlutuantes() {
+			const painel = document.createElement("div");
+			painel.className = "apoiadores-flutuante";
+			painel.id = "painelApoiadores";
+
+			const logosDuplicados = [...LISTA_APOIADORES, ...LISTA_APOIADORES];
+			
+			const imagensHTML = logosDuplicados.map(item => 
+				`<img src="${item.imagem}" alt="${item.nome}" title="${item.nome}" onerror="this.outerHTML='<span class=\\'logo-fallback\\'>${item.nome}</span>'">`
+			).join("");
+
+			painel.innerHTML = `
+				<div class="apoiadores-topo">
+					<span>Nossos Apoiadores</span>
+					<button class="btn-fechar-apoiadores" onclick="document.getElementById('painelApoiadores').style.display='none'" title="Fechar">&times;</button>
+				</div>
+				<div class="carrossel-logos">
+					<div class="trilha-logos">
+						${imagensHTML}
+					</div>
+				</div>
+			`;
+
+			document.body.appendChild(painel);
+		}
+		
+        // Exibe o painel após o visitante abrir o site
+		// Inicia imediatamente sem esperar 1 segundo
+		iniciarApoiadoresFlutuantes();    
+
+
+        // =========================================
+		// CONTROLE DO MENU HAMBÚRGUER (MOBILE)
+		// =========================================
+		const menuToggle = document.getElementById("menuToggle");
+		const navMenu = document.getElementById("navMenu");
+
+		if (menuToggle && navMenu) {
+			// Abre e fecha ao clicar no botão
+			menuToggle.addEventListener("click", () => {
+				const estaAberto = navMenu.classList.toggle("aberto");
+				menuToggle.classList.toggle("ativo");
+				menuToggle.setAttribute("aria-expanded", estaAberto);
+			});
+
+			// Fecha automaticamente quando o visitante clica em algum link do menu
+			navMenu.querySelectorAll("a").forEach(link => {
+				link.addEventListener("click", () => {
+					navMenu.classList.remove("aberto");
+					menuToggle.classList.remove("ativo");
+					menuToggle.setAttribute("aria-expanded", "false");
+				});
+			});
+		}		
+        
+		// Links de Rota (Google Maps e Waze) à prova de erro
+		const enderecoSede = "Avenida Edgar Santos, 2005, Narandiba, Salvador - BA, 41192-005";
+
+		const btnMaps = document.getElementById("btn-maps");
+		if (btnMaps) {
+			const urlMaps = new URL("https://google.com");
+			urlMaps.pathname = "/maps/search/";
+			urlMaps.searchParams.set("api", "1");
+			urlMaps.searchParams.set("query", enderecoSede);
+			btnMaps.href = urlMaps.toString();
+		}
+
+		const btnWaze = document.getElementById("btn-waze");
+		if (btnWaze) {
+			const urlWaze = new URL("https://waze.com");
+			urlWaze.pathname = "/ul";
+			urlWaze.searchParams.set("q", enderecoSede);
+			urlWaze.searchParams.set("navigate", "yes");
+			btnWaze.href = urlWaze.toString();
+		}
+		
+		// Link de E-mail com Assunto e Mensagem prontos
+		const usuarioEmail = "amoreacao";
+		const dominioEmail = "protonmail.com";
+		const assuntoEmail = encodeURIComponent("Contato pelo site - ABAA");
+		const corpoEmail = encodeURIComponent("Olá, equipe da ABAA!\n\nGostaria de falar sobre: ");
+
+		const btnEmail = document.getElementById("botao-email");
+		if (btnEmail) {
+			btnEmail.href = "mailto:" + usuarioEmail + "@" + dominioEmail + "?subject=" + assuntoEmail + "&body=" + corpoEmail;
+		}
+
+        // Envio do Formulário de Contato via FormSubmit (AJAX sem sair da página)
+		// Validação e Envio do Formulário de Contato
+		const formContato = document.getElementById("formContato");
+		const btnEnviarForm = document.getElementById("btnEnviarForm");
+		const msgFormEnviado = document.getElementById("msgFormEnviado");
+		const msgFormErro = document.getElementById("msgFormErro");
+
+		const campoNome = document.getElementById("campoNome");
+		const campoEmail = document.getElementById("campoEmail");
+		const campoMensagem = document.getElementById("campoMensagem");
+
+		function exibirErroForm(campo, textoErro) {
+			campo.classList.add("campo-invalido");
+			campo.focus();
+			msgFormErro.innerText = "⚠ " + textoErro;
+			msgFormErro.style.display = "block";
+		}
+
+		function limparErrosForm() {
+			[campoNome, campoEmail, campoMensagem].forEach(c => c.classList.remove("campo-invalido"));
+			msgFormErro.style.display = "none";
+		}
+
+		if (formContato) {
+			// Remove o alerta vermelho assim que o visitante começa a digitar novamente
+			[campoNome, campoEmail, campoMensagem].forEach(campo => {
+				campo.addEventListener("input", () => {
+					campo.classList.remove("campo-invalido");
+					msgFormErro.style.display = "none";
+				});
+			});
+
+			const destinoEmail = "amoreacao" + "@" + "protonmail.com";
+			const urlEndpoint = new URL("https://formsubmit.co");
+			urlEndpoint.pathname = "/ajax/" + destinoEmail;
+
+			formContato.addEventListener("submit", function(evento) {
+				evento.preventDefault();
+				limparErrosForm();
+
+				const nomeLimpo = campoNome.value.trim();
+				const emailLimpo = campoEmail.value.trim();
+				const mensagemLimpa = campoMensagem.value.trim();
+
+				// 1. Valida Nome (não vazio e mínimo de 2 letras)
+				if (nomeLimpo.length < 2) {
+					exibirErroForm(campoNome, "Por favor, digite seu nome completo (não pode ficar em branco).");
+					return;
+				}
+
+				// 2. Valida E-mail (formato válido)
+				const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+				if (!regexEmail.test(emailLimpo)) {
+					exibirErroForm(campoEmail, "Por favor, informe um endereço de e-mail válido.");
+					return;
+				}
+
+				// 3. Valida Mensagem (não vazia e mínimo de 5 caracteres)
+				if (mensagemLimpa.length < 5) {
+					exibirErroForm(campoMensagem, "Por favor, escreva sua mensagem antes de enviar.");
+					return;
+				}
+
+				// Atualiza os valores já limpos (sem espaços sobrando nas pontas)
+				campoNome.value = nomeLimpo;
+				campoEmail.value = emailLimpo;
+				campoMensagem.value = mensagemLimpa;
+
+				btnEnviarForm.disabled = true;
+				btnEnviarForm.innerText = "Enviando...";
+
+				const dadosFormulario = new FormData(formContato);
+
+				fetch(urlEndpoint.toString(), {
+					method: "POST",
+					body: dadosFormulario,
+					headers: { "Accept": "application/json" }
+				})
+				.then(resposta => {
+					if (resposta.ok) {
+						formContato.reset();
+						msgFormEnviado.style.display = "block";
+						setTimeout(() => { msgFormEnviado.style.display = "none"; }, 5000);
+					} else {
+						exibirErroForm(campoMensagem, "Não foi possível enviar agora. Tente pelo WhatsApp.");
+					}
+				})
+				.catch(() => {
+					exibirErroForm(campoMensagem, "Erro de conexão. Tente novamente ou chame no WhatsApp.");
+				})
+				.finally(() => {
+					btnEnviarForm.disabled = false;
+					btnEnviarForm.innerText = "Enviar Mensagem";
+				});
+			});
+		}
+		
+    </script>
+	
+	<!-- Script de Controle -->
+	<script>
+	  let slideAtual = 0;
+	  let intervaloSlide;
+
+	  document.addEventListener("DOMContentLoaded", function () {
+		const modal = document.getElementById("ong-modal-overlay");
+		const btnFechar = document.getElementById("ong-modal-close");
+
+		// Exibe o modal assim que a página carrega
+		// Dica: Para mostrar apenas 1 vez por sessão do visitante, descomente as linhas com sessionStorage abaixo:
+		if (!sessionStorage.getItem("ongModalVisto")) {
+		  modal.style.display = "flex";
+		  iniciarAutoPlay();
+		  sessionStorage.setItem("ongModalVisto", "true");
+		}
+
+		// Fecha ao clicar no X
+		btnFechar.addEventListener("click", fecharModal);
+
+		// Fecha ao clicar fora da caixa branca
+		modal.addEventListener("click", function (e) {
+		  if (e.target === modal) {
+			fecharModal();
+		  }
+		});
+	  });
+
+	  function fecharModal() {
+		document.getElementById("ong-modal-overlay").style.display = "none";
+		clearInterval(intervaloSlide);
+	  }
+
+	  function mostrarSlide(index) {
+		const slides = document.querySelectorAll(".ong-slide");
+		const dots = document.querySelectorAll(".ong-dot");
+
+		if (index >= slides.length) slideAtual = 0;
+		else if (index < 0) slideAtual = slides.length - 1;
+		else slideAtual = index;
+
+		slides.forEach(slide => slide.classList.remove("active"));
+		dots.forEach(dot => dot.classList.remove("active"));
+
+		slides[slideAtual].classList.add("active");
+		dots[slideAtual].classList.add("active");
+	  }
+
+	  function mudarSlide(direcao) {
+		mostrarSlide(slideAtual + direcao);
+		reiniciarAutoPlay();
+	  }
+
+	  function irParaSlide(index) {
+		mostrarSlide(index);
+		reiniciarAutoPlay();
+	  }
+
+	  function iniciarAutoPlay() {
+		// Passa os slides automaticamente a cada 5 segundos (5000 ms)
+		intervaloSlide = setInterval(() => {
+		  mostrarSlide(slideAtual + 1);
+		}, 5000);
+	  }
+
+	  function reiniciarAutoPlay() {
+		clearInterval(intervaloSlide);
+		iniciarAutoPlay();
+	  }
+	  
+	  
+	// =========================================
+	// CONTROLE DO MENU LATERAL AUTO-RECOLHÍVEL
+	// =========================================
+	const menuLateral = document.getElementById("menuLateral");
+	const lateralToggle = document.getElementById("lateralToggle");
+	let timerAutoRecolher;
+
+	function agendarAutoRecolhimento() {
+		clearTimeout(timerAutoRecolher);
+		timerAutoRecolher = setTimeout(() => {
+			if (menuLateral) {
+				menuLateral.classList.remove("expandido");
+			}
+		}, 3500); // Recolhe automaticamente após 3,5 segundos sem interação
+	}
+
+	if (menuLateral && lateralToggle) {
+		// Abre ou fecha ao clicar/tocar no botão superior da barra
+		lateralToggle.addEventListener("click", (e) => {
+			e.stopPropagation();
+			const aberto = menuLateral.classList.toggle("expandido");
+			if (aberto) agendarAutoRecolhimento();
+		});
+
+		// Reinicia a contagem de auto-recolhimento enquanto o usuário interage
+		menuLateral.addEventListener("mouseenter", () => clearTimeout(timerAutoRecolher));
+		menuLateral.addEventListener("mouseleave", () => {
+			menuLateral.classList.remove("expandido");
+		});
+
+		// Recolhe imediatamente após escolher uma das 5 opções
+		menuLateral.querySelectorAll("a").forEach(link => {
+			link.addEventListener("click", () => {
+				menuLateral.classList.remove("expandido");
+				clearTimeout(timerAutoRecolher);
+			});
+		});
+
+		// Recolhe se o visitante clicar em qualquer outro ponto da página
+		document.addEventListener("click", (e) => {
+			if (!menuLateral.contains(e.target)) {
+				menuLateral.classList.remove("expandido");
+			}
+		});
+	}
+
+	</script>
+
+</body>
+</html>
