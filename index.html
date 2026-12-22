@@ -570,7 +570,7 @@
 			}
 
 			nav.aberto {
-				max-height: 420px;
+				max-height: 610px;
 			}
 
 			nav ul {
@@ -1201,11 +1201,12 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		width: 100%;
-		max-width: 1200px;
+		width: 100%;		
+		max-width: 1380px; /* Aumentado para comportar os 10 itens */
 		margin: 0 auto;
 		padding: 12px 16px;
 		box-sizing: border-box; /* Faz o padding contar por dentro, sem estourar os 100% */
+		gap: 15px;
 	}
 
 	@media (max-width: 768px) {
@@ -1663,6 +1664,379 @@
 	}
  </style>
  
+<!-- Estilos isolados da Modal -->
+<style>
+.custom-modal-overlay {
+    display: none; /* Oculta por padrão */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.custom-modal-box {
+    background: #fff;
+    width: 90%;
+    max-width: 1100px;
+    height: 90vh;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+    outline: none;
+}
+
+.custom-modal-header {
+    padding: 12px 20px;
+    background: #f4f4f4;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* Área central onde fica o iframe */
+.custom-modal-body {
+    flex: 1; /* Faz o iframe ocupar exatamente todo o espaço restante */
+    width: 100%;
+    height: 100%;
+	overflow: hidden;
+	-webkit-overflow-scrolling: touch; /* Melhora a rolagem no iPhone (iOS) */
+}
+
+.custom-modal-footer {
+    padding: 12px 20px;
+    background: #f4f4f4;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-modal-voltar {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-modal-close {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+	font-weight: bold;
+}
+
+/* Destaque visual claro para saber onde está o foco do teclado */
+ .btn-modal-close:focus {
+    outline: 3px solid #0d6efd;
+    outline-offset: 2px;
+}
+</style>
+
+<!-- Estilos isolados da Modal Administrador-->
+<style>
+.custom-modal-box-admin {
+    background: #fff;
+    width: 100%;
+    max-width: 700px;/* Largura máxima no computador */
+    height: 60vh;
+	max-height: 60dvh; /* Respeita a barra de URL dos navegadores mobile */
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;/* Empilha Header, Body (iframe) e Footer */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+    outline: none;
+}
+
+.btn-admin-discreto {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px !important;
+    font-size: 0.8rem !important;
+    color: #555 !important;
+    background-color: #f0f0f5;
+    border: 1px solid #d0d0d8;
+    border-radius: 20px; /* Formato de pílula discreta */
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-admin-discreto:hover {
+    background-color: #e2e2ea;
+    color: #111 !important;
+    border-color: #bbb;
+}
+</style>
+
+<!-- HTML da Modal com atributos de acessibilidade e foco -->
+<div id="ModalMural"
+     class="custom-modal-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="tituloModalMural"
+     tabindex="-1"
+     onclick="manterFocoNoModal(event)">
+    <div class="custom-modal-box">
+        <div class="custom-modal-header">
+            <h3 id="tituloModalMural" style="margin: 0; font-size: 1.1rem;">(Interações com a Comunidade)</h3>
+            <button type="button" class="btn-modal-close" onclick="fecharJanela()" title="Fechar (ESC)">✕</button>
+        </div>
+
+        <div class="custom-modal-body">
+            <iframe id="iframeModal" src="" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+
+        <div class="custom-modal-footer">
+            <button type="button" id="btnFecharMural"  class="btn-modal-close" onclick="fecharJanela()">Fechar e Voltar</button>            
+        </div>
+    </div>
+</div>
+<script>
+    let elementoOrigemFoco = null;
+
+    function abrirJanela(event, urlModal) {
+        event.preventDefault();
+
+        // 1. Guarda o link "Visualizar Mural" que originou a abertura
+        elementoOrigemFoco = event.currentTarget || document.activeElement;
+
+        const modal = document.getElementById('ModalMural');
+        const iframe = document.getElementById('iframeModal');
+        const btnGerarMural = document.getElementById('btnFecharMural');
+
+        // Garante que não duplique o '#' caso a URL já tenha algum fragmento
+        const urlBase = urlModal.split('#')[0];
+
+       // Define o zoom desejado (ex: 100 para 100%, 85 para 85%, etc.)
+       // iframe.src = urlModal;
+       iframe.src = `${urlBase}#zoom=95`;
+
+        modal.style.display = 'flex';
+
+        // 2. Aplica o SetFocus imediatamente na Modal / Botão principal
+        btnGerarMural.focus();
+
+        // 3. Quando a página terminar de carregar dentro do iframe:
+        iframe.onload = function() {
+            if (!iframe.src || iframe.src === window.location.href) return;
+
+            try {
+                // Permite que a tecla ESC funcione mesmo se o usuário clicar dentro da Página
+                iframe.contentWindow.document.addEventListener('keydown', function(e) {
+                    if (e.key === "Escape") {
+                        fecharJanela();
+                    }
+                });
+            } catch (err) {
+                // Ignora caso o navegador bloqueie acesso ao DOM do iframe
+            }
+        };
+    }
+
+    function fecharJanela() {
+        const modal = document.getElementById('ModalMural');
+        const iframe = document.getElementById('iframeModal');
+
+        modal.style.display = 'none';
+        iframe.src = '';
+
+        // 4. Retorna o foco exatamente para o link da aplicação ao fundo
+        if (elementoOrigemFoco) {
+            elementoOrigemFoco.focus();
+            elementoOrigemFoco = null;
+        }
+    }
+
+    function fecharSeClicarFora(event) {
+        if (event.target.id === 'ModalMural') {
+            fecharJanela();
+        }
+    }
+
+    // Impede o fechamento ao clicar na área escura e força o foco de volta no Modal
+    function manterFocoNoModal(event) {
+        if (event.target.id === 'ModalMural') {
+            event.stopPropagation();
+            document.getElementById('btnFecharMural').focus();
+        }
+    }
+
+    function carregarDadosModal() {
+        const iframe = document.getElementById('iframeModal');
+        iframe.contentWindow.focus();
+        //iframe.contentWindow.print();
+    }
+
+    // Controle de teclado na página principal (ESC e Focus Trap com TAB)
+    document.addEventListener('keydown', function(event) {
+        const modal = document.getElementById('ModalMural');
+        if (!modal || modal.style.display !== 'flex') return;
+
+        if (event.key === "Escape") {
+            fecharJanela();
+            return;
+        }
+
+        if (event.key === "Tab") {
+            const focaveis = modal.querySelectorAll('button, iframe');
+            const primeiro = focaveis[0];
+            const ultimo = focaveis[focaveis.length - 1];
+
+            if (event.shiftKey) {
+                if (document.activeElement === primeiro || document.activeElement === modal) {
+                    event.preventDefault();
+                    ultimo.focus();
+                }
+            } else {
+                if (document.activeElement === ultimo) {
+                    event.preventDefault();
+                    primeiro.focus();
+                }
+            }
+        }
+    });
+</script>
+
+
+<!-- HTML da Modal Admin com atributos de acessibilidade e foco -->
+<div id="ModalRestrito"
+     class="custom-modal-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="tituloModalMural"
+     tabindex="-1"
+     onclick="manterFocoNoModalAdmin(event)">
+    <div class="custom-modal-box-admin">
+        <div class="custom-modal-header">
+            <h3 id="tituloModalMural" style="margin: 0; font-size: 1.1rem;">[Área de Acesso Restrito]</h3>
+            <button type="button" class="btn-modal-close" onclick="fecharJanelaRestrita()" title="Fechar (ESC)">✕</button>
+        </div>
+
+        <div class="custom-modal-body">
+            <iframe id="iframeModalRestrito" src="" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+
+        <div class="custom-modal-footer">
+            <button type="button" id="btnFecharModalRestrito"  class="btn-modal-close" onclick="fecharJanelaRestrita()">Fechar e Voltar</button>            
+        </div>
+    </div>
+</div>
+<script>
+    let elementoOrigemFocoAdmin = null;
+
+    function abrirJanelaRestrita(event, urlModal) {
+        event.preventDefault();
+
+        // 1. Guarda o link "Acesso Restrito" que originou a abertura
+        elementoOrigemFocoAdmin = event.currentTarget || document.activeElement;
+
+        const modalrestrito = document.getElementById('ModalRestrito');
+        const iframerestrito = document.getElementById('iframeModalRestrito');
+        const btnGerarModalRestrito = document.getElementById('btnFecharModalRestrito');
+
+        // Garante que não duplique o '#' caso a URL já tenha algum fragmento
+        const urlBaseAdmin = urlModal.split('#')[0];
+
+        // Define o zoom desejado (ex: 100 para 100%, 85 para 85%, etc.)       
+        iframerestrito.src = `${urlBaseAdmin}#zoom=95`;
+
+        modalrestrito.style.display = 'flex';
+
+        // 2. Aplica o SetFocus imediatamente na Modal / Botão principal
+        btnGerarModalRestrito.focus();
+
+        // 3. Quando a página terminar de carregar dentro do iframe:
+        iframerestrito.onload = function() {
+            if (!iframerestrito.src || iframerestrito.src === window.location.href) return;
+
+            try {
+                // Permite que a tecla ESC funcione mesmo se o usuário clicar dentro da Página
+                iframerestrito.contentWindow.document.addEventListener('keydown', function(e) {
+                    if (e.key === "Escape") {
+                        fecharJanelaRestrita();
+                    }
+                });
+            } catch (err) {
+                // Ignora caso o navegador bloqueie acesso ao DOM do iframe
+            }
+        };
+    }
+
+    function fecharJanelaRestrita() {
+        const modal_admin = document.getElementById('ModalRestrito');
+        const iframe_admin = document.getElementById('iframeModalRestrito');
+
+        modal_admin.style.display = 'none';
+        iframe_admin.src = '';
+
+        // 4. Retorna o foco exatamente para o link da aplicação ao fundo
+        if (elementoOrigemFocoAdmin) {
+            elementoOrigemFocoAdmin.focus();
+            elementoOrigemFocoAdmin = null;
+        }
+    }
+
+    function fecharSeClicarForaAdmin(event) {
+        if (event.target.id === 'ModalRestrito') {
+            fecharJanelaRestrita();
+        }
+    }
+
+    // Impede o fechamento ao clicar na área escura e força o foco de volta no Modal
+    function manterFocoNoModalAdmin(event) {
+        if (event.target.id === 'ModalRestrito') {
+            event.stopPropagation();
+            document.getElementById('btnFecharModalRestrito').focus();
+        }
+    }
+
+    function carregarDadosModalAdmin() {
+        const iframeDadosRestritos = document.getElementById('iframeModalRestrito');
+        iframeDadosRestritos.contentWindow.focus();        
+    }
+
+    // Controle de teclado na página principal (ESC e Focus Trap com TAB)
+    document.addEventListener('keydown', function(event) {
+        const modal_restrito = document.getElementById('ModalRestrito');
+        if (!modal_restrito || modal_restrito.style.display !== 'flex') return;
+
+        if (event.key === "Escape") {
+            fecharJanelaRestrita();
+            return;
+        }
+
+        if (event.key === "Tab") {
+            const focaveis_obj = modal_restrito.querySelectorAll('button, iframe');
+            const primeiro_obj = focaveis_obj[0];
+            const ultimo_obj = focaveis_obj[focaveis_obj.length - 1];
+
+            if (event.shiftKey) {
+                if (document.activeElement === primeiro_obj || document.activeElement === modal_restrito) {
+                    event.preventDefault();
+                    ultimo_obj.focus();
+                }
+            } else {
+                if (document.activeElement === ultimo_obj) {
+                    event.preventDefault();
+                    primeiro_obj.focus();
+                }
+            }
+        }
+    });
+</script>
+ 
 </head>
 <body>    
    
@@ -1683,9 +2057,22 @@
                 <li><a href="#projetos">Projetos</a></li>
                 <li><a href="#eventos-cursos">Eventos e Cursos</a></li>
 				<li><a href="#acoes-videos">Vídeos</a></li>
-				<li><a href="#parceiros">Parceiros e Apoiadores</a></li>
+				<li><a href="mural.html"				
+				       onclick="abrirJanela(event, this.href)">
+					   Mural Solidário
+				     </a>
+				</li>				
+				<li><a href="#parceiros">Parceiros</a></li>
                 <li><a href="#contato">Contato</a></li>
-                <li><a href="#doar" class="btn-nav">Quero Doar</a></li>
+                <li><a href="#doar" class="btn-nav">Quero Doar</a></li>				
+                <li>
+					<a href="admin.html" 
+					   class="btn-admin-discreto" 
+					   title="Área de Acesso Restrito"
+					   onclick="abrirJanelaRestrita(event, this.href)">
+					   🔒 Administrador
+					</a>
+				</li>				
             </ul>
         </nav>
     </div>
@@ -1728,11 +2115,18 @@
 				</a>
 			</li>
 			<li>
+				<a href="mural.html"				
+				   onclick="abrirJanela(event, this.href)">					
+					<span class="lat-icone">🗂️</span>
+					<span class="lat-texto">Mural Solidário</span>
+				</a>
+			</li>
+			<li>
 				<a href="#parceiros">					
 					<span class="lat-icone">✨</span>
 					<span class="lat-texto">Parceiros e Apoiadores</span>
 				</a>
-			</li>
+			</li>					
 			<li>
 				<a href="#contato">
 					<span class="lat-icone">📞</span>
@@ -1760,24 +2154,34 @@
 		  <!-- Slide 1 -->
 		  <div class="ong-slide active">
 			<img src="images/campanha01.jpg" alt="Campanha 1">
+			<hr style="border: none; border-top: 3px solid #cccccc; margin: 12px 0;">
+			<div class="ong-slide-caption">
+			  <h3>Visite nosso mural e acompanhe nossas ações sociais.</h3>
+			  <p><strong>Descubra como você pode contribuir com nossos projetos.</strong></p>			  
+			</div>
+		  </div>
+
+          <!-- Slide 2 -->
+		  <div class="ong-slide">
+			<img src="images/campanha02.jpg" alt="Campanha 2">
 			<div class="ong-slide-caption">
 			  <h3>Ajude nossa causa</h3>
 			  <p>Sua doação transforma vidas todos os dias.</p>
 			</div>
 		  </div>
-
-		  <!-- Slide 2 -->
+		  
+		  <!-- Slide 3 -->
 		  <div class="ong-slide">
-			<img src="images/campanha02.jpg" alt="Campanha 2">
+			<img src="images/campanha03.jpg" alt="Campanha 3">
 			<div class="ong-slide-caption">
 			  <h3>Seja um voluntário</h3>
 			  <p>Junte-se à nossa equipe neste final de semana.</p>
 			</div>
 		  </div>
 
-		  <!-- Slide 3 -->
+		  <!-- Slide 4 -->
 		  <div class="ong-slide">
-			<img src="images/campanha03.jpg" alt="Campanha 3">
+			<img src="images/campanha04.jpg" alt="Campanha 4">
 			<div class="ong-slide-caption">
 			  <h3>ASSOCIAÇÃO BENEFICENTE GRUPO AMOR E AÇÃO (ABAA)</h3>
 			  <p>Transformando Vidas e Pessoas</p>
@@ -1794,6 +2198,7 @@
 		  <span class="ong-dot active" onclick="irParaSlide(0)"></span>
 		  <span class="ong-dot" onclick="irParaSlide(1)"></span>
 		  <span class="ong-dot" onclick="irParaSlide(2)"></span>
+		  <span class="ong-dot" onclick="irParaSlide(3)"></span>
 		</div>
 	  </div>
 	</div>
@@ -2052,7 +2457,7 @@
     <section id="contato">
         <div class="container">
             <h2 class="section-title">Entre em Contato</h2>
-            <p class="section-subtitle">Quer ser voluntário, fazer uma parceria ou precisa de apoio? Fale conosco.</p>
+            <p class="section-subtitle">Quer ser voluntário, fazer uma parceria ou precisa de apoio? Fale conosco.</p>			
             <div class="grid-2">
                 <div class="contato-card">
                     <h3>Atendimento e Telefones</h3>
