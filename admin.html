@@ -7,10 +7,82 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
   <style>
     body { font-family: sans-serif; background: #f4f4f9; display: flex; justify-content: center; padding: 20px; }
-    .box { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+    .box { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 580px; }
     input, textarea, button { width: 100%; margin-bottom: 12px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
     button { background: #e1306c; color: #fff; border: none; font-weight: bold; cursor: pointer; }
-    .hidden { display: none; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    hr { border: 0; border-top: 1px solid #eee; margin: 25px 0; }
+
+    /* Barra de busca */
+    .campo-busca {
+      background-color: #f8f9fa;
+      border: 1px solid #d0d7de;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .campo-busca:focus {
+      outline: none;
+      border-color: #e1306c;
+      background-color: #fff;
+    }
+	
+    .admin-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f9f9fc;
+      border: 1px solid #e2e2ea;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .post-thumb {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+      background: #ddd;
+    }
+    .item-info { flex: 1; font-size: 0.9rem; color: #333; word-break: break-word; }
+    .item-info small { color: #777; display: block; margin-top: 4px; font-size: 0.75rem; }
+    
+    /* Grupo de botões de ação */
+    .acoes-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-acao {
+      width: auto;
+      margin: 0;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 4px;
+    }
+    .btn-editar { background: #1976d2; }
+    .btn-editar:hover { background: #1565c0; }
+    .btn-excluir { background: #d32f2f; }
+    .btn-excluir:hover { background: #b71c1c; }
+    .btn-salvar { background: #2e7d32; }
+    .btn-salvar:hover { background: #1b5e20; }
+    .btn-cancelar { background: #757575; }
+    .btn-cancelar:hover { background: #616161; }
+
+    .edit-textarea {
+      width: 100%;
+      margin-top: 5px;
+      margin-bottom: 8px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      border: 1px solid #1976d2;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
@@ -27,19 +99,79 @@
   <input type="file" id="foto" accept="image/*" required>
   <textarea id="legenda" rows="4" placeholder="Escreva a legenda da ação..." required></textarea>
   <button onclick="publicarFoto()" id="btn-publicar">Publicar no Mural</button>
+
+  <hr>
+
+  <h2>Gerenciar Postagens</h2>
+  <input type="search" id="busca-postagens" class="campo-busca" placeholder="🔍 Buscar postagem por legenda ou data..." oninput="filtrarItens('lista-postagens', this.value)">
+  <div id="lista-postagens">
+    <p style="color:#666; font-size:0.9rem;">Carregando postagens...</p>
+  </div>
+
+  <hr>
+
+  <h2>Moderar Comentários</h2>
+  <input type="search" id="busca-comentarios" class="campo-busca" placeholder="🔍 Buscar comentário por autor, texto ou post..." oninput="filtrarItens('lista-comentarios', this.value)">
+  <div id="lista-comentarios">
+    <p style="color:#666; font-size:0.9rem;">Carregando comentários...</p>
+  </div>
+
+  <hr>
   <button onclick="sair()" style="background:#666;">Sair</button>
 </div>
 
-<script>
+<script>  
   const SUPABASE_URL = 'https://cauevrvxlatirerftihi.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhdWV2cnZ4bGF0aXJlcmZ0aWhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NDk4NDIsImV4cCI6MjExMzQyNTg0Mn0.9kq9yttBE_LqG5oaT9KZWS7VQ8nI2sEM7HfjkufOH7k';
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  
+  // Função de filtro em tempo real (ignora maiúsculas, minúsculas e acentos)
+  function filtrarItens(idContainer, termo) {
+    const container = document.getElementById(idContainer);
+    const itens = container.querySelectorAll('.admin-item');
+    const buscaNormalizada = termo.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    let encontrouAlgum = false;
+
+    itens.forEach(item => {
+      // Se o campo estiver vazio, exibe todos os itens imediatamente
+      if (buscaNormalizada === '') {
+        item.classList.remove('hidden');
+        encontrouAlgum = true;
+        return;
+      }
+
+      // textContent lê o texto mesmo quando o item está oculto com .hidden
+      const textoItem = item.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (textoItem.includes(buscaNormalizada)) {
+        item.classList.remove('hidden');
+        encontrouAlgum = true;
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+
+    let msgVazio = container.querySelector('.msg-busca-vazia');
+    if (!encontrouAlgum && itens.length > 0) {
+      if (!msgVazio) {
+        msgVazio = document.createElement('p');
+        msgVazio.className = 'msg-busca-vazia';
+        msgVazio.style.cssText = 'color:#666; font-size:0.88rem; text-align:center;';
+        msgVazio.textContent = 'Nenhum registro encontrado para essa busca.';
+        container.appendChild(msgVazio);
+      }
+    } else if (msgVazio) {
+      msgVazio.remove();
+    }
+  }
 
   async function verificarSessao() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (session) {
       document.getElementById('login-box').classList.add('hidden');
       document.getElementById('post-box').classList.remove('hidden');
+      carregarPostagensAdmin();
+      carregarComentariosAdmin();
     }
   }
 
@@ -61,7 +193,7 @@
     btn.disabled = true;
 
     const nomeArquivo = `${Date.now()}_${arquivo.name}`;
-    const { data: uploadData, error: uploadError } = await supabaseClient.storage
+    const { error: uploadError } = await supabaseClient.storage
       .from('fotos-abaa')
       .upload(nomeArquivo, arquivo);
 
@@ -84,9 +216,260 @@
       alert('Publicado com sucesso!');
       document.getElementById('foto').value = '';
       document.getElementById('legenda').value = '';
+	  document.getElementById('busca-postagens').value = '';
+      carregarPostagensAdmin();
     }
     btn.innerText = 'Publicar no Mural';
     btn.disabled = false;
+  }
+
+  async function carregarPostagensAdmin() {
+    const container = document.getElementById('lista-postagens');
+    
+    const { data: postagens, error } = await supabaseClient
+      .from('postagens')
+      .select('id, imagem_url, legenda, created_at')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      container.innerHTML = '<p style="color:red;">Erro ao carregar postagens: ' + error.message + '</p>';
+      return;
+    }
+
+    if (!postagens || postagens.length === 0) {
+      container.innerHTML = '<p style="color:#666; font-size:0.9rem;">Nenhuma postagem publicada.</p>';
+      return;
+    }
+
+    container.innerHTML = '';
+    postagens.forEach(post => {
+      const div = document.createElement('div');
+      div.className = 'admin-item';
+      div.id = `post-${post.id}`;
+
+      const img = document.createElement('img');
+      img.className = 'post-thumb';
+      img.src = post.imagem_url;
+      img.alt = 'Miniatura da postagem';
+
+      const infoDiv = document.createElement('div');
+      infoDiv.className = 'item-info';
+      
+      // Texto visível da legenda
+      const spanLegenda = document.createElement('span');
+      spanLegenda.id = `texto-legenda-${post.id}`;
+      spanLegenda.textContent = post.legenda;
+
+      // Área oculta de edição da legenda
+      const areaEdicao = document.createElement('div');
+      areaEdicao.id = `box-edicao-${post.id}`;
+      areaEdicao.className = 'hidden';
+
+      const textareaEdit = document.createElement('textarea');
+      textareaEdit.id = `input-legenda-${post.id}`;
+      textareaEdit.className = 'edit-textarea';
+      textareaEdit.rows = 3;
+      textareaEdit.value = post.legenda;
+
+      const btnSalvar = document.createElement('button');
+      btnSalvar.className = 'btn-acao btn-salvar';
+      btnSalvar.textContent = '💾 Salvar';
+      btnSalvar.style.marginRight = '6px';
+      btnSalvar.onclick = () => salvarEdicaoLegenda(post.id, btnSalvar);
+
+      const btnCancelar = document.createElement('button');
+      btnCancelar.className = 'btn-acao btn-cancelar';
+      btnCancelar.textContent = 'Cancelar';
+      btnCancelar.onclick = () => alternarEdicao(post.id, false);
+
+      areaEdicao.appendChild(textareaEdit);
+      areaEdicao.appendChild(btnSalvar);
+      areaEdicao.appendChild(btnCancelar);
+
+      const small = document.createElement('small');
+      small.textContent = new Date(post.created_at).toLocaleDateString('pt-BR');
+
+      infoDiv.appendChild(spanLegenda);
+      infoDiv.appendChild(areaEdicao);
+      infoDiv.appendChild(small);
+
+      // Botões laterais (Editar e Apagar)
+      const acoesDiv = document.createElement('div');
+      acoesDiv.className = 'acoes-grupo';
+      acoesDiv.id = `acoes-${post.id}`;
+
+      const btnEditar = document.createElement('button');
+      btnEditar.className = 'btn-acao btn-editar';
+      btnEditar.textContent = '✏️ Editar';
+      btnEditar.onclick = () => alternarEdicao(post.id, true);
+
+      const btnExcluir = document.createElement('button');
+      btnExcluir.className = 'btn-acao btn-excluir';
+      btnExcluir.textContent = '🗑️ Apagar';
+      btnExcluir.onclick = () => excluirPostagemCompleta(post.id, post.imagem_url, btnExcluir);
+
+      acoesDiv.appendChild(btnEditar);
+      acoesDiv.appendChild(btnExcluir);
+
+      div.appendChild(img);
+      div.appendChild(infoDiv);
+      div.appendChild(acoesDiv);
+      container.appendChild(div);
+    });
+  }
+
+  function alternarEdicao(id, editando) {
+    const textoEl = document.getElementById(`texto-legenda-${id}`);
+    const boxEdicaoEl = document.getElementById(`box-edicao-${id}`);
+    const acoesEl = document.getElementById(`acoes-${id}`);
+    const inputEl = document.getElementById(`input-legenda-${id}`);
+
+    if (editando) {
+      inputEl.value = textoEl.textContent; // Garante que começa com o texto atual
+      textoEl.classList.add('hidden');
+      acoesEl.classList.add('hidden');
+      boxEdicaoEl.classList.remove('hidden');
+      inputEl.focus();
+    } else {
+      textoEl.classList.remove('hidden');
+      acoesEl.classList.remove('hidden');
+      boxEdicaoEl.classList.add('hidden');
+    }
+  }
+
+  async function salvarEdicaoLegenda(id, botao) {
+    const inputEl = document.getElementById(`input-legenda-${id}`);
+    const novaLegenda = inputEl.value.trim();
+
+    if (!novaLegenda) return alert('A legenda não pode ficar vazia.');
+
+    botao.disabled = true;
+    botao.textContent = 'Salvando...';
+
+    const { error } = await supabaseClient
+      .from('postagens')
+      .update({ legenda: novaLegenda })
+      .eq('id', id);
+
+    if (error) {
+      alert('Erro ao atualizar legenda: ' + error.message);
+    } else {
+      document.getElementById(`texto-legenda-${id}`).textContent = novaLegenda;
+      alternarEdicao(id, false);
+      carregarComentariosAdmin(); // Atualiza o título do post na lista de comentários
+    }
+
+    botao.disabled = false;
+    botao.textContent = '💾 Salvar';
+  }
+
+  async function excluirPostagemCompleta(id, imagemUrl, botao) {
+    if (!confirm('Atenção: Isso apagará a postagem, a foto e todos os comentários dela. Deseja continuar?')) return;
+
+    botao.disabled = true;
+    botao.textContent = 'Apagando...';
+
+    try {
+      await supabaseClient
+        .from('comentarios')
+        .delete()
+        .eq('post_id', id);
+
+      if (imagemUrl) {
+        const partesUrl = imagemUrl.split('/fotos-abaa/');
+        if (partesUrl.length > 1) {
+          const nomeArquivo = decodeURIComponent(partesUrl[1]);
+          const { error: storageError } = await supabaseClient.storage
+            .from('fotos-abaa')
+            .remove([nomeArquivo]);
+          
+          if (storageError) console.warn('Aviso ao remover imagem do Storage:', storageError.message);
+        }
+      }
+
+      const { error: dbError } = await supabaseClient
+        .from('postagens')
+        .delete()
+        .eq('id', id);
+
+      if (dbError) throw dbError;
+
+      document.getElementById(`post-${id}`)?.remove();
+      carregarComentariosAdmin();
+      alert('Postagem e imagem removidas com sucesso!');
+
+    } catch (err) {
+      alert('Erro ao excluir postagem: ' + err.message);
+      botao.disabled = false;
+      botao.textContent = '🗑️ Apagar';
+    }
+  }
+
+  async function carregarComentariosAdmin() {
+    const container = document.getElementById('lista-comentarios');
+    
+    const { data: comentarios, error } = await supabaseClient
+      .from('comentarios')
+      .select('id, nome_visitante, texto, created_at, postagens(legenda)')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      container.innerHTML = '<p style="color:red;">Erro ao carregar comentários: ' + error.message + '</p>';
+      return;
+    }
+
+    if (!comentarios || comentarios.length === 0) {
+      container.innerHTML = '<p style="color:#666; font-size:0.9rem;">Nenhum comentário encontrado.</p>';
+      return;
+    }
+
+    container.innerHTML = '';
+    comentarios.forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'admin-item';
+      div.id = `comentario-${c.id}`;
+
+      const infoDiv = document.createElement('div');
+      infoDiv.className = 'item-info';
+      
+      const strong = document.createElement('strong');
+      strong.textContent = (c.nome_visitante || 'Visitante') + ': ';
+      
+      const spanTexto = document.createElement('span');
+      spanTexto.textContent = c.texto || c.comentario || '';
+
+      const small = document.createElement('small');
+      const nomePost = c.postagens?.legenda ? c.postagens.legenda.substring(0, 30) + '...' : 'Postagem';
+      small.textContent = `Em: "${nomePost}"`;
+
+      infoDiv.appendChild(strong);
+      infoDiv.appendChild(spanTexto);
+      infoDiv.appendChild(small);
+
+      const btnExcluir = document.createElement('button');
+      btnExcluir.className = 'btn-acao btn-excluir';
+      btnExcluir.textContent = '🗑️ Excluir';
+      btnExcluir.onclick = () => excluirComentario(c.id);
+
+      div.appendChild(infoDiv);
+      div.appendChild(btnExcluir);
+      container.appendChild(div);
+    });
+  }
+
+  async function excluirComentario(id) {
+    if (!confirm('Tem certeza que deseja excluir este comentário permanentemente?')) return;
+
+    const { error } = await supabaseClient
+      .from('comentarios')
+      .delete()
+      .eq('id', id);
+
+    if (error) {
+      alert('Erro ao excluir comentário: ' + error.message);
+    } else {
+      document.getElementById(`comentario-${id}`)?.remove();
+    }
   }
 
   async function sair() {
@@ -99,3 +482,4 @@
 
 </body>
 </html>
+
