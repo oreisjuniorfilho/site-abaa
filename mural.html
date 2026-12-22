@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mural de Ações - ONG ABAA</title>  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>  
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: #fafafa; margin: 0; padding: 0; color: #262626; }
+    header { background: #fff; border-bottom: 1px solid #dbdbdb; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 10; }
+    header h1 { margin: 0; font-size: 1.2rem; color: #e1306c; }
+    .feed-container { max-width: 500px; margin: 20px auto; padding: 0 10px; }
+    .card { background: #fff; border: 1px solid #dbdbdb; border-radius: 8px; margin-bottom: 24px; overflow: hidden; }
+    .card-header { padding: 12px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #e1306c; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+    .card-img { width: 100%; max-height: 500px; object-fit: cover; display: block; }
+    .card-actions { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
+    .btn-like { background: none; border: none; font-size: 1.4rem; cursor: pointer; padding: 0; }
+    .btn-apoiar { background: #28a745; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; font-weight: bold; cursor: pointer; text-decoration: none; font-size: 0.85rem; }
+    .card-body { padding: 0 12px 12px; }
+    .likes-count { font-weight: bold; font-size: 0.9rem; margin-bottom: 6px; }
+    .caption { font-size: 0.95rem; line-height: 1.4; margin-bottom: 10px; }
+    .comments-section { border-top: 1px solid #efefef; padding-top: 8px; font-size: 0.85rem; }
+    .comment-item { margin-bottom: 4px; }
+    .comment-form { display: flex; gap: 5px; margin-top: 10px; border-top: 1px solid #efefef; padding-top: 8px; }
+    .comment-form input { border: 1px solid #dbdbdb; border-radius: 4px; padding: 6px; font-size: 0.85rem; }
+    .input-nome { width: 30%; }
+    .input-texto { width: 55%; }
+    .comment-form button { width: 15%; background: #0095f6; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Mural Oficial • ONG ABAA</h1>
+</header>
+
+<div class="feed-container" id="feed">
+  <p style="text-align:center;">Carregando ações da ABAA...</p>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://cauevrvxlatirerftihi.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhdWV2cnZ4bGF0aXJlcmZ0aWhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NDk4NDIsImV4cCI6MjExMzQyNTg0Mn0.9kq9yttBE_LqG5oaT9KZWS7VQ8nI2sEM7HfjkufOH7k';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function carregarFeed() {
+    const { data: postagens, error } = await supabaseClient
+      .from('postagens')
+      .select('*, comentarios(*)')
+      .order('created_at', { ascending: false });
+
+    const feedEl = document.getElementById('feed');
+    if (error) {
+      feedEl.innerHTML = '<p>Erro ao carregar postagens.</p>';
+      return;
+    }
+
+    feedEl.innerHTML = '';
+    postagens.forEach(post => {
+      const comentariosHTML = post.comentarios
+        .map(c => `<div class="comment-item"><strong>${c.nome_visitante}:</strong> ${c.texto}</div>`)
+        .join('');
+
+      feedEl.innerHTML += `
+        <div class="card">
+          <div class="card-header">
+            <div class="avatar">ABAA</div>
+            <span>ONG ABAA</span>
+          </div>
+          <img src="${post.imagem_url}" class="card-img" alt="Ação ABAA">
+          <div class="card-actions">
+            <button class="btn-like" onclick="curtirPost(${post.id}, ${post.curtidas})">❤️ Curtir</button>            
+			<a href="#pix-abaa" class="btn-apoiar" onclick="abrirPix(event)">💚 Apoiar Ação</a>
+          </div>
+          <div class="card-body">
+            <div class="likes-count" id="likes-${post.id}">${post.curtidas} curtidas</div>
+            <div class="caption"><strong>ong_abaa</strong> ${post.legenda}</div>
+            <div class="comments-section" id="comments-${post.id}">
+              ${comentariosHTML}
+            </div>
+            <form class="comment-form" onsubmit="enviarComentario(event, ${post.id})">
+              <input type="text" class="input-nome" id="nome-${post.id}" placeholder="Seu nome" required>
+              <input type="text" class="input-texto" id="texto-${post.id}" placeholder="Comente..." required>
+              <button type="submit">OK</button>
+            </form>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  async function curtirPost(id, curtidasAtuais) {
+    const novasCurtidas = curtidasAtuais + 1;
+    document.getElementById(`likes-${id}`).innerText = `${novasCurtidas} curtidas`;
+    await supabaseClient.from('postagens').update({ curtidas: novasCurtidas }).eq('id', id);
+  }
+
+  async function enviarComentario(event, postId) {
+    event.preventDefault();
+    const nome = document.getElementById(`nome-${postId}`).value;
+    const texto = document.getElementById(`texto-${postId}`).value;
+
+    const { error } = await supabaseClient
+      .from('comentarios')
+      .insert([{ post_id: postId, nome_visitante: nome, texto: texto }]);
+
+    if (!error) {
+      carregarFeed();
+    }
+  }
+
+  carregarFeed();
+</script>
+
+<!-- Janela Modal do PIX -->
+<div id="modal-pix" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:9999;">
+  <div style="background:#fff; padding:25px; border-radius:10px; max-width:340px; text-align:center; font-family:sans-serif; box-shadow:0 4px 15px rgba(0,0,0,0.2);">
+    <h3 style="margin-top:0; color:#2e7d32;">💚 Apoie a ABAA</h3>
+    <p>Chave PIX (CNPJ):<br>
+      <strong id="chave-pix" style="font-size:1.2em; color:#000; letter-spacing:1px;">40.480.345/0001-04</strong>
+    </p>
+    <button onclick="copiarPix()" style="background:#2e7d32; color:#fff; border:none; padding:10px 15px; border-radius:5px; cursor:pointer; font-weight:bold; width:100%; margin-bottom:8px;">
+      📋 Copiar Chave PIX
+    </button>
+    <button onclick="document.getElementById('modal-pix').style.display='none'" style="background:#ccc; color:#333; border:none; padding:8px 15px; border-radius:5px; cursor:pointer; width:100%;">
+      Fechar
+    </button>
+  </div>
+</div>
+
+<script>
+  function abrirPix(event) {
+    event.preventDefault(); // Evita que a página role para o topo
+    document.getElementById('modal-pix').style.display = 'flex';
+  }
+
+  function copiarPix() {
+    navigator.clipboard.writeText('40480345000104');
+    alert('Chave PIX copiada para a área de transferência!');
+  }
+</script>
+
+
+</body>
+</html>

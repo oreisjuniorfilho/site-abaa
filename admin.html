@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Postar Ação - Admin ABAA</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #f4f4f9; display: flex; justify-content: center; padding: 20px; }
+    .box { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+    input, textarea, button { width: 100%; margin-bottom: 12px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+    button { background: #e1306c; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="box" id="login-box">
+  <h2>Acesso da Equipe ABAA</h2>
+  <input type="email" id="email" placeholder="E-mail da ONG">
+  <input type="password" id="senha" placeholder="Senha">
+  <button onclick="fazerLogin()">Entrar</button>
+</div>
+
+<div class="box hidden" id="post-box">
+  <h2>Nova Publicação</h2>
+  <input type="file" id="foto" accept="image/*" required>
+  <textarea id="legenda" rows="4" placeholder="Escreva a legenda da ação..." required></textarea>
+  <button onclick="publicarFoto()" id="btn-publicar">Publicar no Mural</button>
+  <button onclick="sair()" style="background:#666;">Sair</button>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://cauevrvxlatirerftihi.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhdWV2cnZ4bGF0aXJlcmZ0aWhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NDk4NDIsImV4cCI6MjExMzQyNTg0Mn0.9kq9yttBE_LqG5oaT9KZWS7VQ8nI2sEM7HfjkufOH7k';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function verificarSessao() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session) {
+      document.getElementById('login-box').classList.add('hidden');
+      document.getElementById('post-box').classList.remove('hidden');
+    }
+  }
+
+  async function fazerLogin() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('senha').value;
+    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) alert('Erro no Login: ' + error.message);
+    else verificarSessao();
+  }
+
+  async function publicarFoto() {
+    const arquivo = document.getElementById('foto').files[0];
+    const legenda = document.getElementById('legenda').value;
+    if (!arquivo || !legenda) return alert('Selecione uma foto e escreva uma legenda.');
+
+    const btn = document.getElementById('btn-publicar');
+    btn.innerText = 'Enviando...';
+    btn.disabled = true;
+
+    const nomeArquivo = `${Date.now()}_${arquivo.name}`;
+    const { data: uploadData, error: uploadError } = await supabaseClient.storage
+      .from('fotos-abaa')
+      .upload(nomeArquivo, arquivo);
+
+    if (uploadError) {
+      alert('Erro ao enviar imagem: ' + uploadError.message);
+      btn.innerText = 'Publicar no Mural';
+      btn.disabled = false;
+      return;
+    }
+
+    const { data: urlData } = supabaseClient.storage.from('fotos-abaa').getPublicUrl(nomeArquivo);
+
+    const { error: dbError } = await supabaseClient
+      .from('postagens')
+      .insert([{ imagem_url: urlData.publicUrl, legenda: legenda }]);
+
+    if (dbError) {
+      alert('Erro ao salvar postagem: ' + dbError.message);
+    } else {
+      alert('Publicado com sucesso!');
+      document.getElementById('foto').value = '';
+      document.getElementById('legenda').value = '';
+    }
+    btn.innerText = 'Publicar no Mural';
+    btn.disabled = false;
+  }
+
+  async function sair() {
+    await supabaseClient.auth.signOut();
+    location.reload();
+  }
+
+  verificarSessao();
+</script>
+
+</body>
+</html>
