@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seção de Notícias - ONG ABAA</title>  
+  <!-- Carregue o Supabase apenas se ele ainda não estiver no <head> do seu index.html -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: #fafafa; margin: 0; padding: 0; color: #262626; }
+    header { background: #fff; border-bottom: 1px solid #dbdbdb; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 10; }
+    header h1 { margin: 0; font-size: 1.2rem; color: #e1306c; }
+    .feed-container { max-width: 500px; margin: 20px auto; padding: 0 10px; }
+    .card { background: #fff; border: 1px solid #dbdbdb; border-radius: 8px; margin-bottom: 24px; overflow: hidden; }
+    .card-header { padding: 12px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #e1306c; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+    .card-img { width: 100%; max-height: 500px; object-fit: cover; display: block; }
+    .card-actions { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
+    .btn-like { background: none; border: none; font-size: 1.4rem; cursor: pointer; padding: 0; }
+    .btn-apoiar { background: #28a745; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; font-weight: bold; cursor: pointer; text-decoration: none; font-size: 0.85rem; }
+    .card-body { padding: 0 12px 12px; }
+    .likes-count { font-weight: bold; font-size: 0.9rem; margin-bottom: 6px; }
+    .caption { font-size: 0.95rem; line-height: 1.4; margin-bottom: 10px; }
+    .comments-section { border-top: 1px solid #efefef; padding-top: 8px; font-size: 0.85rem; }
+    .comment-item { margin-bottom: 4px; }
+    .comment-form { display: flex; gap: 5px; margin-top: 10px; border-top: 1px solid #efefef; padding-top: 8px; }
+    .comment-form input { border: 1px solid #dbdbdb; border-radius: 4px; padding: 6px; font-size: 0.85rem; }
+    .input-nome { width: 30%; }
+    .input-texto { width: 55%; }
+    .comment-form button { width: 15%; background: #0095f6; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+  </style>  
+  </head>
+  <body>
+   <style>
+	  .abaa-noticias-section {
+		max-width: 1100px;
+		margin: 50px auto;
+		padding: 0 20px;
+		font-family: sans-serif;
+	  }
+
+	  .abaa-noticias-topo {
+		text-align: center;
+		margin-bottom: 32px;
+	  }
+
+	  .abaa-noticias-topo h2 {
+		font-size: 1.9rem;
+		color: #222;
+		margin-bottom: 8px;
+	  }
+
+	  .abaa-noticias-topo p {
+		color: #666;
+		margin: 0;
+	  }
+
+	  .abaa-noticias-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		gap: 24px;
+	  }
+
+	  .noticia-card {
+		background: #fff;
+		border: 1px solid #e5e7eb;
+		border-top: 4px solid #00796b;
+		border-radius: 10px;
+		overflow: hidden;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+		display: flex;
+		flex-direction: column;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	  }
+
+	  .noticia-card:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+	  }
+
+	  .noticia-card.destaque {
+		border-top-color: #e1306c;
+		background: #fffafa;
+	  }
+
+	  .noticia-banner {
+		width: 100%;
+		height: 190px;
+		object-fit: cover;
+		display: block;
+		background-color: #f3f4f6;
+	  }
+
+	  .noticia-conteudo-interno {
+		padding: 20px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		flex: 1;
+	  }
+
+	  .noticia-badge {
+		display: inline-block;
+		font-size: 0.75rem;
+		font-weight: bold;
+		text-transform: uppercase;
+		padding: 4px 8px;
+		border-radius: 4px;
+		background: #e0f2f1;
+		color: #00695c;
+		margin-bottom: 10px;
+		align-self: flex-start;
+	  }
+
+	  .noticia-card.destaque .noticia-badge {
+		background: #fce4ec;
+		color: #c2185b;
+	  }
+
+	  .noticia-card h3 {
+		margin: 0 0 10px 0;
+		font-size: 1.2rem;
+		color: #1f2937;
+	  }
+
+	  .noticia-card p {
+		margin: 0 0 16px 0;
+		color: #4b5563;
+		font-size: 0.95rem;
+		line-height: 1.5;
+		white-space: pre-line;
+		word-break: break-word;
+	  }
+
+	  .noticia-rodape {
+		border-top: 1px solid #f3f4f6;
+		padding-top: 12px;
+		font-size: 0.85rem;
+		color: #6b7280;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	  }
+	</style>
+    
+	<style>
+	  /* Truncamento do texto no card (exibe até 4 linhas + reticências) */
+	  .noticia-resumo-curto {
+		display: -webkit-box;
+		-webkit-line-clamp: 4;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		margin-bottom: 10px !important;
+	  }
+
+	  .btn-ler-mais {
+		background: none;
+		border: none;
+		color: #00796b;
+		font-weight: bold;
+		font-size: 0.9rem;
+		padding: 0;
+		margin-bottom: 14px;
+		cursor: pointer;
+		align-self: flex-start;
+		text-decoration: underline;
+	  }
+	  .noticia-card.destaque .btn-ler-mais {
+		color: #c2185b;
+	  }
+
+	  /* Estilos do Modal */
+	  .modal-noticia-overlay {
+		position: fixed;
+		inset: 0;
+		background: rgba(0, 0, 0, 0.65);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 20px;
+		z-index: 9999;
+	  }
+	  .modal-noticia-overlay.hidden {
+		display: none !important;
+	  }
+	  .modal-noticia-box {
+		background: #fff;
+		width: 100%;
+		max-width: 650px;
+		max-height: 88vh;
+		border-radius: 12px;
+		overflow-y: auto;
+		position: relative;
+		box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+		font-family: sans-serif;
+	  }
+	  .modal-noticia-fechar {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		border: none;
+		background: rgba(0, 0, 0, 0.65);
+		color: #fff;
+		font-size: 1.4rem;
+		line-height: 1;
+		cursor: pointer;
+		z-index: 2;
+	  }
+	  .modal-noticia-img {
+		width: 100%;
+		max-height: 340px;
+		object-fit: cover;
+		display: block;
+	  }
+	  .modal-noticia-img.hidden {
+		display: none !important;
+	  }
+	  .modal-noticia-corpo {
+		padding: 24px;
+	  }
+	  .modal-noticia-corpo h3 {
+		margin: 8px 0 12px 0;
+		font-size: 1.45rem;
+		color: #111827;
+	  }
+	  .modal-noticia-meta {
+		font-size: 0.88rem;
+		color: #6b7280;
+		margin-bottom: 16px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid #e5e7eb;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	  }
+	  .modal-noticia-corpo p {
+		color: #374151;
+		font-size: 1rem;
+		line-height: 1.65;
+		white-space: pre-line;
+		margin: 0;
+	  }
+	  
+	  .btn-carregar-mais {
+		background-color: #00796b;
+		color: #ffffff;
+		border: none;
+		padding: 12px 28px;
+		font-size: 0.95rem;
+		font-weight: bold;
+		border-radius: 6px;
+		cursor: pointer;
+		transition: background-color 0.2s ease, opacity 0.2s ease;
+	  }
+	  .btn-carregar-mais:hover {
+		background-color: #00695c;
+	  }
+	  .btn-carregar-mais:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
+	  }
+	  
+	  .hidden {
+		  display: none !important;
+	  }
+
+	</style>
+	<header>
+	  <h1>Informações oficiais geradas pelo Setor de Comunicação • ONG ABAA</h1>
+	</header>
+
+	<section class="abaa-noticias-section">
+	  <div class="abaa-noticias-topo">
+		<h2>Notícias e Próximos Eventos</h2>
+		<p>Fique por dentro das ações, campanhas e encontros promovidos pela ABAA</p>
+	  </div>
+
+	  <div id="mural-eventos-lista" class="abaa-noticias-grid">
+		<p style="text-align:center; color:#666; grid-column: 1 / -1;">Carregando notícias e eventos...</p>
+	  </div>
+	  
+	  <div id="box-carregar-mais" style="text-align: center; margin-top: 32px;" class="hidden">
+		<button type="button" id="btn-carregar-mais" class="btn-carregar-mais">
+		  Carregar mais notícias
+		</button>
+	  </div>  
+	</section>
+
+	<!-- Estrutura do Modal de Leitura Completa (colocar logo abaixo da <section class="abaa-noticias-section">) -->
+	<div id="modal-noticia-overlay" class="modal-noticia-overlay hidden" onclick="fecharModalNoticia(event)">
+	  <div class="modal-noticia-box" onclick="event.stopPropagation()">
+		<button type="button" class="modal-noticia-fechar" onclick="fecharModalNoticia()" aria-label="Fechar">&times;</button>
+		<img id="modal-noticia-img" class="modal-noticia-img hidden" src="" alt="Banner da notícia">
+		<div class="modal-noticia-corpo">
+		  <span id="modal-noticia-badge" class="noticia-badge"></span>
+		  <h3 id="modal-noticia-titulo"></h3>
+		  <div id="modal-noticia-meta" class="modal-noticia-meta"></div>
+		  <p id="modal-noticia-texto"></p>
+		</div>
+	  </div>
+	</div>
+
+<script>
+  function abrirModalNoticia(item) {
+    const overlay = document.getElementById('modal-noticia-overlay');
+    const imgEl = document.getElementById('modal-noticia-img');
+    const badgeEl = document.getElementById('modal-noticia-badge');
+    const tituloEl = document.getElementById('modal-noticia-titulo');
+    const metaEl = document.getElementById('modal-noticia-meta');
+    const textoEl = document.getElementById('modal-noticia-texto');
+
+    if (item.imagem_url) {
+      imgEl.src = item.imagem_url;
+      imgEl.classList.remove('hidden');
+    } else {
+      imgEl.src = '';
+      imgEl.classList.add('hidden');
+    }
+
+    badgeEl.textContent = item.destaque ? '📌 Destaque' : (item.data_evento ? '📅 Evento' : '📰 Notícia');
+    tituloEl.textContent = item.titulo;
+    textoEl.textContent = item.resumo;
+
+    metaEl.innerHTML = '';
+    if (item.data_evento) {
+      const sData = document.createElement('span');
+      const dataFmt = new Date(item.data_evento + 'T00:00:00').toLocaleDateString('pt-BR', {
+        day: '2-digit', month: 'long', year: 'numeric'
+      });
+      sData.textContent = `🗓️ Data: ${dataFmt}`;
+      metaEl.appendChild(sData);
+    }
+    if (item.local_evento) {
+      const sLocal = document.createElement('span');
+      sLocal.textContent = `📍 Local: ${item.local_evento}`;
+      metaEl.appendChild(sLocal);
+    }
+    if (!item.data_evento && !item.local_evento) {
+      const sPub = document.createElement('span');
+      sPub.textContent = `Publicado em ${new Date(item.created_at).toLocaleDateString('pt-BR')}`;
+      metaEl.appendChild(sPub);
+    }
+
+    overlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function fecharModalNoticia() {
+    document.getElementById('modal-noticia-overlay').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fecharModalNoticia();
+  });
+
+ (function() {
+    const SUPABASE_URL = 'https://cauevrvxlatirerftihi.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhdWV2cnZ4bGF0aXJlcmZ0aWhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NDk4NDIsImV4cCI6MjExMzQyNTg0Mn0.9kq9yttBE_LqG5oaT9KZWS7VQ8nI2sEM7HfjkufOH7k';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const ITENS_POR_PAGINA = 6;
+    let offsetAtual = 0;
+
+    function criarCardNoticia(item) {
+      const card = document.createElement('article');
+      card.className = 'noticia-card' + (item.destaque ? ' destaque' : '');
+
+      if (item.imagem_url) {
+        const banner = document.createElement('img');
+        banner.className = 'noticia-banner';
+        banner.src = item.imagem_url;
+        banner.alt = item.titulo;
+        banner.loading = 'lazy';
+        banner.style.cursor = 'pointer';
+        banner.onclick = () => abrirModalNoticia(item);
+        card.appendChild(banner);
+      }
+
+      const conteudoInterno = document.createElement('div');
+      conteudoInterno.className = 'noticia-conteudo-interno';
+
+      const topo = document.createElement('div');
+      topo.style.display = 'flex';
+      topo.style.flexDirection = 'column';
+
+      const badge = document.createElement('span');
+      badge.className = 'noticia-badge';
+      badge.textContent = item.destaque ? '📌 Destaque' : (item.data_evento ? '📅 Evento' : '📰 Notícia');
+
+      const titulo = document.createElement('h3');
+      titulo.textContent = item.titulo;
+
+      const resumo = document.createElement('p');
+      resumo.textContent = item.resumo;
+
+      topo.appendChild(badge);
+      topo.appendChild(titulo);
+      topo.appendChild(resumo);
+
+      if (item.resumo.length > 180 || item.resumo.split('\n').length > 4) {
+        resumo.classList.add('noticia-resumo-curto');
+        const btnLerMais = document.createElement('button');
+        btnLerMais.type = 'button';
+        btnLerMais.className = 'btn-ler-mais';
+        btnLerMais.textContent = 'Ler mais...';
+        btnLerMais.onclick = () => abrirModalNoticia(item);
+        topo.appendChild(btnLerMais);
+      }
+
+      const rodape = document.createElement('div');
+      rodape.className = 'noticia-rodape';
+
+      if (item.data_evento) {
+        const dataSpan = document.createElement('span');
+        const dataFormatada = new Date(item.data_evento + 'T00:00:00').toLocaleDateString('pt-BR', {
+          day: '2-digit', month: 'long', year: 'numeric'
+        });
+        dataSpan.textContent = `🗓️ Data: ${dataFormatada}`;
+        rodape.appendChild(dataSpan);
+      }
+
+      if (item.local_evento) {
+        const localSpan = document.createElement('span');
+        localSpan.textContent = `📍 Local: ${item.local_evento}`;
+        rodape.appendChild(localSpan);
+      }
+
+      if (!item.data_evento && !item.local_evento) {
+        const pubSpan = document.createElement('span');
+        pubSpan.textContent = `Publicado em ${new Date(item.created_at).toLocaleDateString('pt-BR')}`;
+        rodape.appendChild(pubSpan);
+      }
+
+      conteudoInterno.appendChild(topo);
+      conteudoInterno.appendChild(rodape);
+      card.appendChild(conteudoInterno);
+      return card;
+    }
+
+   async function carregarNoticiasSite(carregandoMais = false) {
+      const container = document.getElementById('mural-eventos-lista');
+      const boxBotao = document.getElementById('box-carregar-mais');
+      const btnMais = document.getElementById('btn-carregar-mais');
+
+      if (carregandoMais) {
+        btnMais.disabled = true;
+        btnMais.textContent = 'Carregando...';
+      }
+
+      const inicio = offsetAtual;
+      // Busca 1 item a mais para saber com certeza se existe próxima página
+      const fim = offsetAtual + ITENS_POR_PAGINA;
+
+      const { data: noticias, error } = await supabaseClient
+        .from('noticias')
+        .select('titulo, resumo, data_evento, local_evento, destaque, imagem_url, created_at')
+        .order('destaque', { ascending: false })
+        .order('created_at', { ascending: false })
+        .range(inicio, fim);
+
+      if (error) {
+        if (!carregandoMais) {
+          container.innerHTML = '<p style="text-align:center; color:#d32f2f; grid-column:1/-1;">Erro ao carregar notícias e eventos.</p>';
+        } else {
+          alert('Erro ao carregar mais notícias: ' + error.message);
+          btnMais.disabled = false;
+          btnMais.textContent = 'Carregar mais notícias';
+        }
+        return;
+      }
+
+      if (!carregandoMais) {
+        container.innerHTML = '';
+        if (!noticias || noticias.length === 0) {
+          container.innerHTML = '<p style="text-align:center; color:#666; grid-column:1/-1;">Nenhuma notícia ou evento programado no momento.</p>';
+          boxBotao.classList.add('hidden');
+          return;
+        }
+      }
+
+      // Verifica se veio o 7º item (indicando que há mais notícias além das 6 atuais)
+      const temMaisNoticias = noticias.length > ITENS_POR_PAGINA;
+      const itensParaExibir = temMaisNoticias ? noticias.slice(0, ITENS_POR_PAGINA) : noticias;
+
+      itensParaExibir.forEach(item => {
+        container.appendChild(criarCardNoticia(item));
+      });
+
+      offsetAtual += itensParaExibir.length;
+
+      if (temMaisNoticias) {
+        boxBotao.classList.remove('hidden');
+        btnMais.disabled = false;
+        btnMais.textContent = 'Carregar mais notícias';
+      } else {
+        boxBotao.classList.add('hidden');
+      }
+    }
+	
+    document.addEventListener('DOMContentLoaded', () => {
+      carregarNoticiasSite(false);
+      document.getElementById('btn-carregar-mais')?.addEventListener('click', () => carregarNoticiasSite(true));
+    });
+  })();
+
+</script>
+
+  </body>
+</html>

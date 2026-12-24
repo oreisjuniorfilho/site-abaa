@@ -3,86 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Postar Ação - Admin ABAA</title>
+  <title>Painel Administrativo - ABAA</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
   <style>
-    body { font-family: sans-serif; background: #f4f4f9; display: flex; justify-content: center; padding: 20px; }
-    .box { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 580px; }
-    input, textarea, button { width: 100%; margin-bottom: 12px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+    body { font-family: sans-serif; background: #f4f4f9; display: flex; justify-content: center; padding: 20px; margin: 0; }
+    .box { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 640px; }
+    h2 { color: #222; margin-top: 0; }
+    h3 { color: #444; font-size: 1.05rem; margin-bottom: 10px; }
+    input, textarea, button { width: 100%; margin-bottom: 12px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-family: inherit; }
     button { background: #e1306c; color: #fff; border: none; font-weight: bold; cursor: pointer; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .hidden { display: none !important; }
-    hr { border: 0; border-top: 1px solid #eee; margin: 25px 0; }
-
-    /* Barra de busca */
-    .campo-busca {
-      background-color: #f8f9fa;
-      border: 1px solid #d0d7de;
-      padding: 9px 12px;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
-    .campo-busca:focus {
-      outline: none;
-      border-color: #e1306c;
-      background-color: #fff;
-    }
-	
-    .admin-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      background: #f9f9fc;
-      border: 1px solid #e2e2ea;
-      padding: 12px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-    }
-    .post-thumb {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 4px;
-      flex-shrink: 0;
-      background: #ddd;
-    }
+    hr { border: 0; border-top: 1px solid #eee; margin: 28px 0; }
+    .campo-busca { background-color: #f8f9fa; border: 1px solid #d0d7de; padding: 9px 12px; font-size: 0.9rem; margin-bottom: 14px; }
+    .admin-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; background: #f9f9fc; border: 1px solid #e2e2ea; padding: 12px; border-radius: 6px; margin-bottom: 10px; }
+    .post-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: #ddd; }
     .item-info { flex: 1; font-size: 0.9rem; color: #333; word-break: break-word; }
-    .item-info small { color: #777; display: block; margin-top: 4px; font-size: 0.75rem; }
-    
-    /* Grupo de botões de ação */
-    .acoes-grupo {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .btn-acao {
-      width: auto;
-      margin: 0;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      border-radius: 4px;
-    }
+    .item-info small { color: #777; display: block; margin-top: 4px; font-size: 0.78rem; }
+    .acoes-grupo { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+    .btn-acao { width: auto; margin: 0; padding: 6px 10px; font-size: 0.78rem; border-radius: 4px; }
     .btn-editar { background: #1976d2; }
-    .btn-editar:hover { background: #1565c0; }
     .btn-excluir { background: #d32f2f; }
-    .btn-excluir:hover { background: #b71c1c; }
     .btn-salvar { background: #2e7d32; }
-    .btn-salvar:hover { background: #1b5e20; }
     .btn-cancelar { background: #757575; }
-    .btn-cancelar:hover { background: #616161; }
-
-    .edit-textarea {
-      width: 100%;
-      margin-top: 5px;
-      margin-bottom: 8px;
-      padding: 8px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      border: 1px solid #1976d2;
-      border-radius: 4px;
-    }
+    .btn-noticia { background: #00796b; }
+    .edit-textarea { width: 100%; margin-top: 5px; margin-bottom: 8px; padding: 8px; font-size: 0.88rem; border: 1px solid #1976d2; border-radius: 4px; }
+    .checkbox-label { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 0.9rem; cursor: pointer; }
+    .checkbox-label input { width: auto; margin: 0; }
+    .file-label { display: block; font-size: 0.85rem; color: #555; margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -95,53 +43,61 @@
 </div>
 
 <div class="box hidden" id="post-box">
-  <h2>Nova Publicação</h2>
+  <h2>Nova Publicação (Mural de Fotos)</h2>
+  <label class="file-label" for="foto">Selecione a foto da ação:</label>
   <input type="file" id="foto" accept="image/*" required>
   <textarea id="legenda" rows="4" placeholder="Escreva a legenda da ação..." required></textarea>
   <button onclick="publicarFoto()" id="btn-publicar">Publicar no Mural</button>
 
   <hr>
 
-  <h2>Gerenciar Postagens</h2>
+  <h2>Gerenciar Postagens do Mural</h2>
   <input type="search" id="busca-postagens" class="campo-busca" placeholder="🔍 Buscar postagem por legenda ou data..." oninput="filtrarItens('lista-postagens', this.value)">
-  <div id="lista-postagens">
-    <p style="color:#666; font-size:0.9rem;">Carregando postagens...</p>
-  </div>
+  <div id="lista-postagens"><p style="color:#666; font-size:0.9rem;">Carregando postagens...</p></div>
+
+  <hr>
+
+  <h2>Publicar Notícia / Evento</h2>
+  <input type="text" id="noticia-titulo" placeholder="Título da notícia ou evento" required>
+  <label class="file-label" for="noticia-data">Data do evento (opcional):</label>
+  <input type="date" id="noticia-data">
+  <input type="text" id="noticia-local" placeholder="Local do evento (ex: Sede ABAA, Salvador - BA)">
+  <label class="file-label" for="noticia-imagem">Banner ou Imagem (opcional):</label>
+  <input type="file" id="noticia-imagem" accept="image/*">
+  <textarea id="noticia-resumo" rows="4" placeholder="Descrição completa da notícia ou detalhes do evento..." required></textarea>
+  <label class="checkbox-label"><input type="checkbox" id="noticia-destaque"> Fixar como destaque no topo</label>
+  <button onclick="publicarNoticia()" id="btn-publicar-noticia" class="btn-noticia">Publicar Notícia / Evento</button>
+
+  <h3 style="margin-top:22px;">Gerenciar Notícias e Eventos</h3>
+  <input type="search" id="busca-noticias" class="campo-busca" placeholder="🔍 Buscar notícia por título, local ou data..." oninput="filtrarItens('lista-noticias-admin', this.value)">
+  <div id="lista-noticias-admin"><p style="color:#666; font-size:0.9rem;">Carregando notícias...</p></div>
 
   <hr>
 
   <h2>Moderar Comentários</h2>
   <input type="search" id="busca-comentarios" class="campo-busca" placeholder="🔍 Buscar comentário por autor, texto ou post..." oninput="filtrarItens('lista-comentarios', this.value)">
-  <div id="lista-comentarios">
-    <p style="color:#666; font-size:0.9rem;">Carregando comentários...</p>
-  </div>
+  <div id="lista-comentarios"><p style="color:#666; font-size:0.9rem;">Carregando comentários...</p></div>
 
   <hr>
   <button onclick="sair()" style="background:#666;">Sair</button>
 </div>
-
 <script>  
   const SUPABASE_URL = 'https://cauevrvxlatirerftihi.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhdWV2cnZ4bGF0aXJlcmZ0aWhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NDk4NDIsImV4cCI6MjExMzQyNTg0Mn0.9kq9yttBE_LqG5oaT9KZWS7VQ8nI2sEM7HfjkufOH7k';
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  
-  // Função de filtro em tempo real (ignora maiúsculas, minúsculas e acentos)
+
   function filtrarItens(idContainer, termo) {
     const container = document.getElementById(idContainer);
     const itens = container.querySelectorAll('.admin-item');
     const buscaNormalizada = termo.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-
     let encontrouAlgum = false;
 
     itens.forEach(item => {
-      // Se o campo estiver vazio, exibe todos os itens imediatamente
       if (buscaNormalizada === '') {
         item.classList.remove('hidden');
         encontrouAlgum = true;
         return;
       }
-
-      // textContent lê o texto mesmo quando o item está oculto com .hidden
       const textoItem = item.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       if (textoItem.includes(buscaNormalizada)) {
         item.classList.remove('hidden');
@@ -165,12 +121,23 @@
     }
   }
 
+  async function removerImagemStorage(imagemUrl) {
+    if (!imagemUrl) return;
+    const partesUrl = imagemUrl.split('/fotos-abaa/');
+    if (partesUrl.length > 1) {
+      const caminhoArquivo = decodeURIComponent(partesUrl[1]);
+      const { error } = await supabaseClient.storage.from('fotos-abaa').remove([caminhoArquivo]);
+      if (error) console.warn('Aviso ao remover imagem do Storage:', error.message);
+    }
+  }
+
   async function verificarSessao() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (session) {
       document.getElementById('login-box').classList.add('hidden');
       document.getElementById('post-box').classList.remove('hidden');
       carregarPostagensAdmin();
+      carregarNoticiasAdmin();
       carregarComentariosAdmin();
     }
   }
@@ -183,6 +150,10 @@
     else verificarSessao();
   }
 
+  async function sair() {
+    await supabaseClient.auth.signOut();
+    location.reload();
+  }
   async function publicarFoto() {
     const arquivo = document.getElementById('foto').files[0];
     const legenda = document.getElementById('legenda').value;
@@ -192,7 +163,7 @@
     btn.innerText = 'Enviando...';
     btn.disabled = true;
 
-    const nomeArquivo = `${Date.now()}_${arquivo.name}`;
+    const nomeArquivo = `${Date.now()}_${arquivo.name.replace(/\s+/g, '_')}`;
     const { error: uploadError } = await supabaseClient.storage
       .from('fotos-abaa')
       .upload(nomeArquivo, arquivo);
@@ -205,7 +176,6 @@
     }
 
     const { data: urlData } = supabaseClient.storage.from('fotos-abaa').getPublicUrl(nomeArquivo);
-
     const { error: dbError } = await supabaseClient
       .from('postagens')
       .insert([{ imagem_url: urlData.publicUrl, legenda: legenda }]);
@@ -216,7 +186,7 @@
       alert('Publicado com sucesso!');
       document.getElementById('foto').value = '';
       document.getElementById('legenda').value = '';
-	  document.getElementById('busca-postagens').value = '';
+      document.getElementById('busca-postagens').value = '';
       carregarPostagensAdmin();
     }
     btn.innerText = 'Publicar no Mural';
@@ -225,7 +195,6 @@
 
   async function carregarPostagensAdmin() {
     const container = document.getElementById('lista-postagens');
-    
     const { data: postagens, error } = await supabaseClient
       .from('postagens')
       .select('id, imagem_url, legenda, created_at')
@@ -235,7 +204,6 @@
       container.innerHTML = '<p style="color:red;">Erro ao carregar postagens: ' + error.message + '</p>';
       return;
     }
-
     if (!postagens || postagens.length === 0) {
       container.innerHTML = '<p style="color:#666; font-size:0.9rem;">Nenhuma postagem publicada.</p>';
       return;
@@ -254,13 +222,11 @@
 
       const infoDiv = document.createElement('div');
       infoDiv.className = 'item-info';
-      
-      // Texto visível da legenda
+
       const spanLegenda = document.createElement('span');
       spanLegenda.id = `texto-legenda-${post.id}`;
       spanLegenda.textContent = post.legenda;
 
-      // Área oculta de edição da legenda
       const areaEdicao = document.createElement('div');
       areaEdicao.id = `box-edicao-${post.id}`;
       areaEdicao.className = 'hidden';
@@ -293,7 +259,6 @@
       infoDiv.appendChild(areaEdicao);
       infoDiv.appendChild(small);
 
-      // Botões laterais (Editar e Apagar)
       const acoesDiv = document.createElement('div');
       acoesDiv.className = 'acoes-grupo';
       acoesDiv.id = `acoes-${post.id}`;
@@ -325,7 +290,7 @@
     const inputEl = document.getElementById(`input-legenda-${id}`);
 
     if (editando) {
-      inputEl.value = textoEl.textContent; // Garante que começa com o texto atual
+      inputEl.value = textoEl.textContent;
       textoEl.classList.add('hidden');
       acoesEl.classList.add('hidden');
       boxEdicaoEl.classList.remove('hidden');
@@ -340,7 +305,6 @@
   async function salvarEdicaoLegenda(id, botao) {
     const inputEl = document.getElementById(`input-legenda-${id}`);
     const novaLegenda = inputEl.value.trim();
-
     if (!novaLegenda) return alert('A legenda não pode ficar vazia.');
 
     botao.disabled = true;
@@ -356,9 +320,8 @@
     } else {
       document.getElementById(`texto-legenda-${id}`).textContent = novaLegenda;
       alternarEdicao(id, false);
-      carregarComentariosAdmin(); // Atualiza o título do post na lista de comentários
+      carregarComentariosAdmin();
     }
-
     botao.disabled = false;
     botao.textContent = '💾 Salvar';
   }
@@ -370,22 +333,8 @@
     botao.textContent = 'Apagando...';
 
     try {
-      await supabaseClient
-        .from('comentarios')
-        .delete()
-        .eq('post_id', id);
-
-      if (imagemUrl) {
-        const partesUrl = imagemUrl.split('/fotos-abaa/');
-        if (partesUrl.length > 1) {
-          const nomeArquivo = decodeURIComponent(partesUrl[1]);
-          const { error: storageError } = await supabaseClient.storage
-            .from('fotos-abaa')
-            .remove([nomeArquivo]);
-          
-          if (storageError) console.warn('Aviso ao remover imagem do Storage:', storageError.message);
-        }
-      }
+      await supabaseClient.from('comentarios').delete().eq('post_id', id);
+      await removerImagemStorage(imagemUrl);
 
       const { error: dbError } = await supabaseClient
         .from('postagens')
@@ -397,17 +346,315 @@
       document.getElementById(`post-${id}`)?.remove();
       carregarComentariosAdmin();
       alert('Postagem e imagem removidas com sucesso!');
-
     } catch (err) {
       alert('Erro ao excluir postagem: ' + err.message);
       botao.disabled = false;
       botao.textContent = '🗑️ Apagar';
     }
   }
+  async function uploadImagemNoticia(arquivo) {
+    const nomeArquivo = `noticias/${Date.now()}_${arquivo.name.replace(/\s+/g, '_')}`;
+    const { error } = await supabaseClient.storage.from('fotos-abaa').upload(nomeArquivo, arquivo);
+    if (error) throw error;
+    const { data } = supabaseClient.storage.from('fotos-abaa').getPublicUrl(nomeArquivo);
+    return data.publicUrl;
+  }
+
+  async function publicarNoticia() {
+    const titulo = document.getElementById('noticia-titulo').value.trim();
+    const data_evento = document.getElementById('noticia-data').value || null;
+    const local_evento = document.getElementById('noticia-local').value.trim() || null;
+    const resumo = document.getElementById('noticia-resumo').value.trim();
+    const destaque = document.getElementById('noticia-destaque').checked;
+    const arquivo = document.getElementById('noticia-imagem').files[0];
+
+    if (!titulo || !resumo) return alert('Preencha pelo menos o título e a descrição.');
+
+    const btn = document.getElementById('btn-publicar-noticia');
+    btn.disabled = true;
+    btn.textContent = 'Publicando...';
+
+    try {
+      let imagem_url = null;
+      if (arquivo) imagem_url = await uploadImagemNoticia(arquivo);
+
+      const { error } = await supabaseClient
+        .from('noticias')
+        .insert([{ titulo, data_evento, local_evento, resumo, destaque, imagem_url }]);
+
+      if (error) throw error;
+
+      alert('Notícia publicada com sucesso!');
+      document.getElementById('noticia-titulo').value = '';
+      document.getElementById('noticia-data').value = '';
+      document.getElementById('noticia-local').value = '';
+      document.getElementById('noticia-imagem').value = '';
+      document.getElementById('noticia-resumo').value = '';
+      document.getElementById('noticia-destaque').checked = false;
+      document.getElementById('busca-noticias').value = '';
+      carregarNoticiasAdmin();
+    } catch (err) {
+      alert('Erro ao publicar notícia: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Publicar Notícia / Evento';
+    }
+  }
+
+  function formatarMetaNoticia(dataEvento, localEvento) {
+    const dataFmt = dataEvento
+      ? new Date(dataEvento + 'T00:00:00').toLocaleDateString('pt-BR')
+      : 'Sem data definida';
+    return `Evento: ${dataFmt}${localEvento ? ' | Local: ' + localEvento : ''}`;
+  }
+
+  async function carregarNoticiasAdmin() {
+    const container = document.getElementById('lista-noticias-admin');
+    const { data: noticias, error } = await supabaseClient
+      .from('noticias')
+      .select('*')
+      .order('destaque', { ascending: false })
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      container.innerHTML = '<p style="color:red;">Erro ao carregar notícias: ' + error.message + '</p>';
+      return;
+    }
+    if (!noticias || noticias.length === 0) {
+      container.innerHTML = '<p style="color:#666; font-size:0.9rem;">Nenhuma notícia cadastrada.</p>';
+      return;
+    }
+
+    container.innerHTML = '';
+    noticias.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'admin-item';
+      div.id = `noticia-admin-${item.id}`;
+
+      if (item.imagem_url) {
+        const thumb = document.createElement('img');
+        thumb.className = 'post-thumb';
+        thumb.src = item.imagem_url;
+        thumb.alt = 'Banner da notícia';
+        div.appendChild(thumb);
+      }
+
+      const info = document.createElement('div');
+      info.className = 'item-info';
+
+      const viewBox = document.createElement('div');
+      viewBox.id = `noticia-view-${item.id}`;
+
+      const tituloEl = document.createElement('strong');
+      tituloEl.textContent = (item.destaque ? '📌 ' : '') + item.titulo;
+
+      const textoEl = document.createElement('p');
+      textoEl.style.cssText = 'margin: 4px 0; white-space: pre-line;';
+      textoEl.textContent = item.resumo;
+
+      const metaEl = document.createElement('small');
+      metaEl.textContent = formatarMetaNoticia(item.data_evento, item.local_evento);
+
+      viewBox.appendChild(tituloEl);
+      viewBox.appendChild(textoEl);
+      viewBox.appendChild(metaEl);
+
+      const editBox = document.createElement('div');
+      editBox.id = `noticia-edit-${item.id}`;
+      editBox.className = 'hidden';
+
+      const inputTitulo = document.createElement('input');
+      inputTitulo.type = 'text';
+      inputTitulo.id = `edit-noticia-titulo-${item.id}`;
+      inputTitulo.value = item.titulo;
+      inputTitulo.style.marginBottom = '6px';
+
+      const inputData = document.createElement('input');
+      inputData.type = 'date';
+      inputData.id = `edit-noticia-data-${item.id}`;
+      inputData.value = item.data_evento || '';
+      inputData.style.marginBottom = '6px';
+
+      const inputLocal = document.createElement('input');
+      inputLocal.type = 'text';
+      inputLocal.id = `edit-noticia-local-${item.id}`;
+      inputLocal.value = item.local_evento || '';
+      inputLocal.placeholder = 'Local do evento (opcional)';
+      inputLocal.style.marginBottom = '6px';
+
+      const labelNovaImg = document.createElement('small');
+      labelNovaImg.textContent = item.imagem_url ? 'Substituir banner atual (opcional):' : 'Adicionar banner (opcional):';
+      labelNovaImg.style.marginBottom = '4px';
+
+      const inputNovaImg = document.createElement('input');
+      inputNovaImg.type = 'file';
+      inputNovaImg.accept = 'image/*';
+      inputNovaImg.id = `edit-noticia-imagem-${item.id}`;
+      inputNovaImg.style.marginBottom = '6px';
+
+      editBox.appendChild(inputTitulo);
+      editBox.appendChild(inputData);
+      editBox.appendChild(inputLocal);
+      editBox.appendChild(labelNovaImg);
+      editBox.appendChild(inputNovaImg);
+
+      if (item.imagem_url) {
+        const btnRemoverImg = document.createElement('button');
+        btnRemoverImg.type = 'button';
+        btnRemoverImg.className = 'btn-acao btn-excluir';
+        btnRemoverImg.style.marginBottom = '8px';
+        btnRemoverImg.textContent = '🖼️ Remover banner atual';
+        btnRemoverImg.onclick = () => removerBannerNoticia(item.id, item.imagem_url, btnRemoverImg);
+        editBox.appendChild(btnRemoverImg);
+      }
+
+      const textareaResumo = document.createElement('textarea');
+      textareaResumo.id = `edit-noticia-resumo-${item.id}`;
+      textareaResumo.className = 'edit-textarea';
+      textareaResumo.rows = 3;
+      textareaResumo.value = item.resumo;
+
+      const labelDestaque = document.createElement('label');
+      labelDestaque.className = 'checkbox-label';
+      labelDestaque.style.fontSize = '0.85rem';
+      labelDestaque.style.marginBottom = '8px';
+
+      const checkDestaque = document.createElement('input');
+      checkDestaque.type = 'checkbox';
+      checkDestaque.id = `edit-noticia-destaque-${item.id}`;
+      checkDestaque.checked = !!item.destaque;
+
+      labelDestaque.appendChild(checkDestaque);
+      labelDestaque.appendChild(document.createTextNode('Fixar como destaque no topo'));
+
+      const btnSalvar = document.createElement('button');
+      btnSalvar.className = 'btn-acao btn-salvar';
+      btnSalvar.textContent = '💾 Salvar';
+      btnSalvar.style.marginRight = '6px';
+      btnSalvar.onclick = () => salvarEdicaoNoticia(item.id, item.imagem_url, btnSalvar);
+
+      const btnCancelar = document.createElement('button');
+      btnCancelar.className = 'btn-acao btn-cancelar';
+      btnCancelar.textContent = 'Cancelar';
+      btnCancelar.onclick = () => alternarEdicaoNoticia(item.id, false);
+
+      editBox.appendChild(textareaResumo);
+      editBox.appendChild(labelDestaque);
+      editBox.appendChild(btnSalvar);
+      editBox.appendChild(btnCancelar);
+
+      info.appendChild(viewBox);
+      info.appendChild(editBox);
+
+      const acoesDiv = document.createElement('div');
+      acoesDiv.className = 'acoes-grupo';
+      acoesDiv.id = `noticia-acoes-${item.id}`;
+
+      const btnEditar = document.createElement('button');
+      btnEditar.className = 'btn-acao btn-editar';
+      btnEditar.textContent = '✏️ Editar';
+      btnEditar.onclick = () => alternarEdicaoNoticia(item.id, true);
+
+      const btnExcluir = document.createElement('button');
+      btnExcluir.className = 'btn-acao btn-excluir';
+      btnExcluir.textContent = '🗑️ Apagar';
+      btnExcluir.onclick = async () => {
+        if (!confirm('Deseja apagar esta notícia permanentemente?')) return;
+        btnExcluir.disabled = true;
+        await removerImagemStorage(item.imagem_url);
+        const { error } = await supabaseClient.from('noticias').delete().eq('id', item.id);
+        if (error) {
+          alert('Erro ao apagar: ' + error.message);
+          btnExcluir.disabled = false;
+        } else {
+          div.remove();
+        }
+      };
+
+      acoesDiv.appendChild(btnEditar);
+      acoesDiv.appendChild(btnExcluir);
+
+      div.appendChild(info);
+      div.appendChild(acoesDiv);
+      container.appendChild(div);
+    });
+  }
+  function alternarEdicaoNoticia(id, editando) {
+    const viewEl = document.getElementById(`noticia-view-${id}`);
+    const editEl = document.getElementById(`noticia-edit-${id}`);
+    const acoesEl = document.getElementById(`noticia-acoes-${id}`);
+
+    if (editando) {
+      viewEl.classList.add('hidden');
+      acoesEl.classList.add('hidden');
+      editEl.classList.remove('hidden');
+      document.getElementById(`edit-noticia-titulo-${id}`).focus();
+    } else {
+      viewEl.classList.remove('hidden');
+      acoesEl.classList.remove('hidden');
+      editEl.classList.add('hidden');
+    }
+  }
+
+  async function salvarEdicaoNoticia(id, imagemAtualUrl, botao) {
+    const titulo = document.getElementById(`edit-noticia-titulo-${id}`).value.trim();
+    const data_evento = document.getElementById(`edit-noticia-data-${id}`).value || null;
+    const local_evento = document.getElementById(`edit-noticia-local-${id}`).value.trim() || null;
+    const resumo = document.getElementById(`edit-noticia-resumo-${id}`).value.trim();
+    const destaque = document.getElementById(`edit-noticia-destaque-${id}`).checked;
+    const novoArquivo = document.getElementById(`edit-noticia-imagem-${id}`).files[0];
+
+    if (!titulo || !resumo) return alert('O título e a descrição da notícia não podem ficar vazios.');
+
+    botao.disabled = true;
+    botao.textContent = 'Salvando...';
+
+    try {
+      let imagem_url = imagemAtualUrl;
+      if (novoArquivo) {
+        imagem_url = await uploadImagemNoticia(novoArquivo);
+        await removerImagemStorage(imagemAtualUrl);
+      }
+
+      const { error } = await supabaseClient
+        .from('noticias')
+        .update({ titulo, data_evento, local_evento, resumo, destaque, imagem_url })
+        .eq('id', id);
+
+      if (error) throw error;
+
+      alternarEdicaoNoticia(id, false);
+      carregarNoticiasAdmin();
+    } catch (err) {
+      alert('Erro ao atualizar notícia: ' + err.message);
+    } finally {
+      botao.disabled = false;
+      botao.textContent = '💾 Salvar';
+    }
+  }
+
+  async function removerBannerNoticia(id, imagemUrl, botao) {
+    if (!confirm('Deseja remover a imagem desta notícia? O texto será mantido.')) return;
+
+    botao.disabled = true;
+    botao.textContent = 'Removendo imagem...';
+
+    try {
+      await removerImagemStorage(imagemUrl);
+      const { error } = await supabaseClient.from('noticias').update({ imagem_url: null }).eq('id', id);
+      if (error) throw error;
+
+      alert('Banner removido com sucesso!');
+      carregarNoticiasAdmin();
+    } catch (err) {
+      alert('Erro ao remover banner: ' + err.message);
+      botao.disabled = false;
+      botao.textContent = '🖼️ Remover banner atual';
+    }
+  }
 
   async function carregarComentariosAdmin() {
     const container = document.getElementById('lista-comentarios');
-    
     const { data: comentarios, error } = await supabaseClient
       .from('comentarios')
       .select('id, nome_visitante, texto, created_at, postagens(legenda)')
@@ -417,7 +664,6 @@
       container.innerHTML = '<p style="color:red;">Erro ao carregar comentários: ' + error.message + '</p>';
       return;
     }
-
     if (!comentarios || comentarios.length === 0) {
       container.innerHTML = '<p style="color:#666; font-size:0.9rem;">Nenhum comentário encontrado.</p>';
       return;
@@ -431,10 +677,10 @@
 
       const infoDiv = document.createElement('div');
       infoDiv.className = 'item-info';
-      
+
       const strong = document.createElement('strong');
       strong.textContent = (c.nome_visitante || 'Visitante') + ': ';
-      
+
       const spanTexto = document.createElement('span');
       spanTexto.textContent = c.texto || c.comentario || '';
 
@@ -459,27 +705,12 @@
 
   async function excluirComentario(id) {
     if (!confirm('Tem certeza que deseja excluir este comentário permanentemente?')) return;
-
-    const { error } = await supabaseClient
-      .from('comentarios')
-      .delete()
-      .eq('id', id);
-
-    if (error) {
-      alert('Erro ao excluir comentário: ' + error.message);
-    } else {
-      document.getElementById(`comentario-${id}`)?.remove();
-    }
-  }
-
-  async function sair() {
-    await supabaseClient.auth.signOut();
-    location.reload();
+    const { error } = await supabaseClient.from('comentarios').delete().eq('id', id);
+    if (error) alert('Erro ao excluir comentário: ' + error.message);
+    else document.getElementById(`comentario-${id}`)?.remove();
   }
 
   verificarSessao();
 </script>
-
 </body>
 </html>
-

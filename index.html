@@ -21,7 +21,6 @@
     <meta name="twitter:title" content="ABAA - Associação Beneficente Amor e Ação">
     <meta name="twitter:description" content="Acolhemos famílias em Salvador com assistência social, cursos e fortalecimento espiritual.">
     <meta name="twitter:image" content="https://seu-dominio-aqui.com.br">
-
 	
     <title>ABAA - Associação Beneficente Amor e Ação</title>
     	
@@ -29,8 +28,7 @@
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="icon" type="image/png" href="images/logotipo_abaa.png">
-	
-	
+		
     <style>
         :root { --azul: #1B365D; --azul-claro: #2C5282; --laranja: #E07A5F; --verde: #25D366; --fundo: #F8FAFC; --texto: #2D3748; --suave: #4A5568; --branco: #FFFFFF; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -365,14 +363,14 @@
 		   ========================================= */
 		.apoiadores-flutuante {
 			position: fixed;
-			bottom: 25px;
+			bottom: 10px; /* Reduzido de 25px para 10px (abaixa o painel bem perto da borda inferior) */
 			left: 25px;
 			width: 310px;
 			background: var(--branco);
 			border-radius: 12px;
 			box-shadow: 0 10px 30px rgba(27, 54, 93, 0.22);
 			border-top: 4px solid var(--azul);
-			padding: 0.9rem 1rem;
+			padding: 0.65rem 0.9rem; /* (0.9rem 1rem;) Padding vertical mais compacto para ganhar espaço acima dele */
 			z-index: 998;
 			animation: surgirDeBaixo 0.8s ease-out forwards;
 		}
@@ -381,7 +379,7 @@
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
-			margin-bottom: 0.6rem;
+			margin-bottom: 0.4rem;/* Reduzido de 0.6rem para aproximar o título dos logos */
 		}
 
 		.apoiadores-topo span {
@@ -425,7 +423,7 @@
 		}
 
 		.trilha-logos img {
-			height: 42px;
+			height: 36px; /* Reduzido levemente de 42px para 36px no desktop para liberar espaço vertical */
 			width: auto;
 			object-fit: contain;
 			filter: grayscale(20%);
@@ -1019,10 +1017,10 @@
 		}
 
 		/* Expande ao passar o mouse (desktop) ou quando recebe a classe .expandido (toque/clique) */
-		.menu-lateral:hover,
+		/*.menu-lateral:hover,
 		.menu-lateral.expandido {
 			width: 225px;
-		}
+		}*/
 
 		.lateral-toggle {
 			width: 100%;
@@ -1385,7 +1383,6 @@
 			right: 16px !important;
 		}
 	}
-
   </style>	
       
   <style>
@@ -1797,6 +1794,198 @@
 }
 </style>
 
+<style>
+/* =========================================
+   AJUSTE PARA COMPORTAR OS 11 ITENS COM FONTE PADRÃO
+   ========================================= */
+/* =========================================
+   MENU DESKTOP (COMPUTADORES E NOTEBOOKS)
+   ========================================= */
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 95%;
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    gap: 12px;
+}
+
+.logo {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Garante que o botão hambúrguer fique oculto no computador */
+.menu-toggle {
+    display: none;
+}
+
+#navMenu ul {
+    display: flex;
+    flex-wrap: wrap; /* Permite que os itens quebrem linha de forma organizada se a janela do PC diminuir */
+    align-items: center;
+    justify-content: flex-end;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 6px;
+}
+
+#navMenu ul li a {
+    white-space: nowrap;
+    font-size: 1rem;
+    padding: 6px 7px;
+}
+
+#navMenu ul li a.btn-nav,
+#navMenu ul li a.btn-admin-discreto {
+    padding: 8px 12px;
+}
+
+/* =========================================
+   CORREÇÃO DO CABEÇALHO E MENU SOMENTE NO CELULAR
+   ========================================= */
+/* Volta para 768px para ativar apenas em telas de smartphone */
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 10px 15px;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 1.15rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: calc(100% - 54px);
+    }
+
+    .menu-toggle {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 5px !important;
+        flex-shrink: 0 !important;
+        width: 42px !important;
+        height: 36px !important;
+        margin-left: auto !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 6px !important;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block !important;
+        width: 26px !important;
+        height: 2px !important;
+        background-color: #FF6B00 !important;
+        border-radius: 3px !important;
+        transition: all 0.3s ease;
+    }
+
+    #navMenu {
+        width: 100%;
+        max-width: 100vw;
+        left: 0;
+        right: 0;
+        box-sizing: border-box;
+    }
+    
+    /* Centraliza e aproxima todos os itens do menu no celular */
+    #navMenu ul {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;            /* Reduzido de 14px para 6px (diminui o espaço entre os links) */
+        padding: 15px 16px;  /* Reduz levemente o espaço superior e inferior do menu */
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #navMenu ul li {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    #navMenu ul li a {
+        font-size: 1.05rem;
+        text-align: center;
+        padding: 5px 10px;    /* Diminui a altura interna de cada link para aproximá-los mais */
+    }
+
+    /* Botões de destaque ocupam 100% da largura do menu no celular */
+    #navMenu ul li a.btn-nav,
+    #navMenu ul li a.btn-admin-discreto {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 16px;  /* Mantém uma altura boa para o toque, mas mais compacta */
+        margin-top: 4px;     /* Dá um respiro sutil acima dos botões coloridos */
+        text-align: center;
+    }
+}
+
+</style>
+
+<style>
+/* =========================================
+   AJUSTE DE ALTURA DO MENU LATERAL NO DESKTOP
+   ========================================= */
+@media (min-width: 769px) {
+    .menu-lateral,
+    #menuLateral {
+        top: 85px !important;      /* Sobe o menu para logo abaixo do cabeçalho (ajuste entre 70px e 100px se necessário) */
+        bottom: auto !important;   /* Remove qualquer fixação na parte inferior da tela */
+        transform: none !important;/* Anula o centralizador vertical (translateY(-50%)) caso exista no seu CSS */
+        z-index: 999;              /* Garante que ele não fique escondido atrás de outros elementos */
+    }
+}
+
+/* =========================================
+   CORREÇÃO DO MENU LATERAL NO CELULAR
+   ========================================= */
+@media (max-width: 768px) {
+    .menu-lateral {
+        top: 75px !important;          /* Posiciona o topo do menu (com o botão ☰) logo abaixo do cabeçalho */
+        bottom: auto !important;       /* Evita que ele seja puxado para baixo */
+        transform: none !important;    /* Remove o translateY(-50%) que jogava o botão para fora da tela */
+        max-height: calc(100vh - 90px);/* Garante que o menu nunca ultrapasse a altura da tela do celular */
+        overflow-y: auto !important;   /* Permite rolar os 10 itens dentro do próprio menu se a tela for pequena */
+        overflow-x: hidden !important;
+        z-index: 1002 !important;      /* Mantém o menu acima do painel de apoiadores (998) */
+    }
+
+    /* Garante que o botão ☰ fique sempre visível no topo da barra lateral */
+    .lateral-toggle {
+        display: flex !important;
+        position: sticky;
+        top: 0;
+        background-color: var(--azul); /* Mantém o fundo azul sólido caso o usuário role os itens */
+        z-index: 2;
+    }
+			
+    /* Força o menu a ficar recolhido no celular, mesmo que o navegador simule :hover */
+    /*.menu-lateral,
+    .menu-lateral:hover {
+        width: 50px !important;
+    }*/
+
+    /* Só expande no celular quando tiver explicitamente a classe .expandido */
+    /*.menu-lateral.expandido,
+    .menu-lateral.expandido:hover {
+        width: 225px !important;
+    }*/
+}
+</style>
+
 <!-- HTML da Modal com atributos de acessibilidade e foco -->
 <div id="ModalMural"
      class="custom-modal-overlay"
@@ -2072,7 +2261,20 @@
                 <li><a href="#quem-somos">Quem Somos</a></li>
                 <li><a href="#atuacao">Atuação</a></li>
                 <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#eventos-cursos">Eventos e Cursos</a></li>
+                <li><a href="#eventos-cursos">Atividades</a></li>
+				<li><a href="noticias.html"
+				       onclick="abrirJanelaDinamica(event, this.href, { 
+						modalId: 'ModalNoticias',
+						iframeId: 'iframeNoticias',
+						btnFecharId: 'btnFecharNoticias',
+						largura: '650px', 
+						altura: '600px', 
+						titulo: 'Notícias - ABAA',
+						fecharAoClicarFora: false 
+					})">
+				     Notícias
+					</a>
+				</li>
 				<li><a href="#acoes-videos">Vídeos</a></li>
 				<li><a href="mural.html"				
 				       onclick="abrirJanela(event, this.href)">
@@ -2095,7 +2297,7 @@
     </div>
    </header>
    
-   <!-- MENU LATERAL RETRÁTIL (5 ITENS ABAA) -->
+   <!-- MENU LATERAL RETRÁTIL (10 ITENS ABAA) -->
 	<aside class="menu-lateral" id="menuLateral" aria-label="Acesso rápido">
 		<button class="lateral-toggle" id="lateralToggle" title="Abrir/Recolher menu rápido">
 			<span>☰</span>
@@ -2122,7 +2324,22 @@
 			<li>
 				<a href="#eventos-cursos">
 					<span class="lat-icone">🎓</span>
-					<span class="lat-texto">Eventos e Cursos</span>
+					<span class="lat-texto">Atividades Promovidas</span>
+				</a>
+			</li>			
+			<li>
+				<a href="noticias.html"
+				    onclick="abrirJanelaDinamica(event, this.href, { 
+						modalId: 'ModalNoticias',
+						iframeId: 'iframeNoticias',
+						btnFecharId: 'btnFecharNoticias',
+						largura: '650px', 
+						altura: '600px', 
+						titulo: 'Notícias - ABAA',
+						fecharAoClicarFora: false 
+					})">
+					<span class="lat-icone">📰</span>
+					<span class="lat-texto">Nossas Notícias</span>
 				</a>
 			</li>
 			<li>
@@ -2173,7 +2390,7 @@
 			<img src="images/campanha01.jpg" alt="Campanha 1">
 			<hr style="border: none; border-top: 3px solid #cccccc; margin: 12px 0;">
 			<div class="ong-slide-caption">
-			  <h3>Visite nosso mural e acompanhe nossas ações sociais.</h3>
+			  <h3>Visite nosso [Mural Solidário], bem como nossa [Seção de Notícias] e acompanhe nossas ações sociais.</h3>
 			  <p><strong>Descubra como você pode contribuir com nossos projetos.</strong></p>			  
 			</div>
 		  </div>
@@ -2875,51 +3092,287 @@
 	  
 	  
 	// =========================================
-	// CONTROLE DO MENU LATERAL AUTO-RECOLHÍVEL
+	// CONTROLE DO MENU LATERAL (DESKTOP E CELULAR)
 	// =========================================
 	const menuLateral = document.getElementById("menuLateral");
 	const lateralToggle = document.getElementById("lateralToggle");
 	let timerAutoRecolher;
+	let bloqueadoPorClique = false; // Impede o mouseenter de reabrir logo após fechar no clique
 
-	function agendarAutoRecolhimento() {
+	const temMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+	function abrirMenuLateral() {
+		if (!menuLateral) return;
+		menuLateral.style.width = "225px";
+		menuLateral.classList.add("expandido");
+		
 		clearTimeout(timerAutoRecolher);
 		timerAutoRecolher = setTimeout(() => {
-			if (menuLateral) {
-				menuLateral.classList.remove("expandido");
-			}
-		}, 3500); // Recolhe automaticamente após 3,5 segundos sem interação
+			fecharMenuLateral();
+		}, 3500);
+	}
+
+	function fecharMenuLateral() {
+		if (!menuLateral) return;
+		menuLateral.style.width = "50px";
+		menuLateral.classList.remove("expandido");
+		clearTimeout(timerAutoRecolher);
 	}
 
 	if (menuLateral && lateralToggle) {
-		// Abre ou fecha ao clicar/tocar no botão superior da barra
+		// Clique / Toque no botão ☰
 		lateralToggle.addEventListener("click", (e) => {
+			e.preventDefault();
 			e.stopPropagation();
-			const aberto = menuLateral.classList.toggle("expandido");
-			if (aberto) agendarAutoRecolhimento();
+
+			const estaAberto = menuLateral.classList.contains("expandido");
+
+			if (estaAberto) {
+				fecharMenuLateral();
+				bloqueadoPorClique = true; // Trava a reabertura enquanto o mouse não sair
+			} else {
+				bloqueadoPorClique = false;
+				abrirMenuLateral();
+			}
 		});
 
-		// Reinicia a contagem de auto-recolhimento enquanto o usuário interage
-		menuLateral.addEventListener("mouseenter", () => clearTimeout(timerAutoRecolher));
-		menuLateral.addEventListener("mouseleave", () => {
-			menuLateral.classList.remove("expandido");
-		});
+		// Comportamento de passar o mouse (Apenas Desktop)
+		if (temMouse) {
+			menuLateral.addEventListener("mouseenter", () => {
+				if (!bloqueadoPorClique) {
+					abrirMenuLateral();
+				}
+				clearTimeout(timerAutoRecolher); // Não fecha sozinho enquanto o mouse estiver em cima
+			});
 
-		// Recolhe imediatamente após escolher uma das 5 opções
+			menuLateral.addEventListener("mouseleave", () => {
+				bloqueadoPorClique = false; // Libera novamente para a próxima passada de mouse
+				fecharMenuLateral();
+			});
+		}
+
+		// Fecha imediatamente ao clicar em qualquer link
 		menuLateral.querySelectorAll("a").forEach(link => {
 			link.addEventListener("click", () => {
-				menuLateral.classList.remove("expandido");
-				clearTimeout(timerAutoRecolher);
+				bloqueadoPorClique = true;
+				fecharMenuLateral();
 			});
 		});
 
-		// Recolhe se o visitante clicar em qualquer outro ponto da página
+		// Fecha ao clicar/tocar fora do menu
 		document.addEventListener("click", (e) => {
 			if (!menuLateral.contains(e.target)) {
-				menuLateral.classList.remove("expandido");
+				bloqueadoPorClique = false;
+				fecharMenuLateral();
 			}
 		});
 	}
+	</script>
+	
+	<script>
+		let elementoOrigemFocoModal = null;
 
+		/**
+		 * Cria a estrutura HTML e estilos da modal dinamicamente caso não existam.
+		 */
+		function criarEstruturaModalDinamica(config) {
+			if (document.getElementById(config.modalId)) return;
+
+			// Injeta os estilos básicos caso não estejam no seu CSS externo
+			const styleId = `style-${config.modalId}`;
+			if (!document.getElementById(styleId)) {
+				const style = document.createElement('style');
+				style.id = styleId;
+				style.innerHTML = `
+					#${config.modalId} {
+						display: none;
+						position: fixed;
+						inset: 0;
+						background: rgba(0, 0, 0, 0.7);
+						z-index: 9999;
+						justify-content: center;
+						align-items: center;
+					}
+					#${config.modalId} .modal-conteudo-dinamico {
+						background: #fff;
+						border-radius: 8px;
+						display: flex;
+						flex-direction: column;
+						overflow: hidden;
+						box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+						max-width: 95vw;
+						max-height: 95vh;
+					}
+					#${config.modalId} .modal-cabecalho-dinamico {
+						display: flex;
+						justify-content: space-between;
+						align-items: center;
+						padding: 10px 15px;
+						background: #f4f4f4;
+						border-bottom: 1px solid #ddd;
+					}
+					#${config.btnFecharId} {
+						cursor: pointer;
+						padding: 5px 12px;
+						font-weight: bold;
+					}
+					#${config.iframeId} {
+						border: none;
+						width: 100%;
+						height: 100%;
+						flex: 1;
+					}
+				`;
+				document.head.appendChild(style);
+			}
+
+			// Cria o HTML da Modal
+			const modalDiv = document.createElement('div');
+			modalDiv.id = config.modalId;
+			modalDiv.setAttribute('role', 'dialog');
+			modalDiv.setAttribute('aria-modal', 'true');
+			modalDiv.setAttribute('aria-labelledby', `${config.modalId}-titulo`);
+
+			modalDiv.innerHTML = `
+				<div class="modal-conteudo-dinamico" style="width: ${config.largura}; height: ${config.altura};">
+					<div class="modal-cabecalho-dinamico">
+						<span id="${config.modalId}-titulo" style="font-weight: bold;">${config.titulo}</span>
+						<button type="button" id="${config.btnFecharId}" aria-label="Fechar janela">Fechar (ESC)</button>
+					</div>
+					<iframe id="${config.iframeId}" title="${config.titulo}"></iframe>
+				</div>
+			`;
+
+			document.body.appendChild(modalDiv);
+
+			// Vincula os eventos dinâmicos
+			document.getElementById(config.btnFecharId).addEventListener('click', () => {
+				fecharJanelaDinamica(config.modalId, config.iframeId);
+			});
+
+			modalDiv.addEventListener('click', (event) => {
+				if (event.target.id === config.modalId) {
+					if (config.fecharAoClicarFora) {
+						fecharJanelaDinamica(config.modalId, config.iframeId);
+					} else {
+						event.stopPropagation();
+						document.getElementById(config.btnFecharId).focus();
+					}
+				}
+			});
+		}
+
+		/**
+		 * Abre a modal de forma dinâmica.
+		 */
+		function abrirJanelaDinamica(event, urlModal, opcoes = {}) {
+			if (event) event.preventDefault();
+
+			// Configurações padrão mescladas com as personalizadas
+			const config = {
+				modalId: opcoes.modalId || 'ModalDinamico',
+				iframeId: opcoes.iframeId || 'iframeModalDinamico',
+				btnFecharId: opcoes.btnFecharId || 'btnFecharModalDinamico',
+				largura: opcoes.largura || '800px',
+				altura: opcoes.altura || '600px',
+				zoom: opcoes.zoom || 95,
+				titulo: opcoes.titulo || 'Visualização',
+				fecharAoClicarFora: opcoes.fecharAoClicarFora ?? false
+			};
+
+			// 1. Guarda o elemento que originou a abertura
+			elementoOrigemFocoModal = (event && event.currentTarget) || document.activeElement;
+
+			// 2. Garante que a estrutura HTML exista e atualiza dimensões/título
+			criarEstruturaModalDinamica(config);
+
+			const modal = document.getElementById(config.modalId);
+			const iframe = document.getElementById(config.iframeId);
+			const btnFechar = document.getElementById(config.btnFecharId);
+			const containerInterno = modal.querySelector('.modal-conteudo-dinamico');
+
+			// Atualiza largura, altura e título caso a modal já existisse com outros valores
+			containerInterno.style.width = config.largura;
+			containerInterno.style.height = config.altura;
+			document.getElementById(`${config.modalId}-titulo`).textContent = config.titulo;
+
+			// Salva no dataset para o controle global de teclado saber qual modal está ativa
+			modal.dataset.iframeId = config.iframeId;
+
+			// 3. Configura URL e exibe
+			const urlBase = urlModal.split('#')[0];
+			iframe.src = `${urlBase}#zoom=${config.zoom}`;
+			modal.style.display = 'flex';
+
+			// 4. Foca no botão fechar
+			btnFechar.focus();
+
+			// 5. Captura ESC dentro do iframe (mesmo domínio)
+			iframe.onload = function() {
+				if (!iframe.src || iframe.src === window.location.href) return;
+				try {
+					iframe.contentWindow.document.addEventListener('keydown', function(e) {
+						if (e.key === "Escape") {
+							fecharJanelaDinamica(config.modalId, config.iframeId);
+						}
+					});
+				} catch (err) {
+					// Ignora bloqueio de CORS para domínios externos
+				}
+			};
+		}
+
+		/**
+		 * Fecha a modal e devolve o foco ao elemento original.
+		 */
+		function fecharJanelaDinamica(modalId = 'ModalDinamico', iframeId = 'iframeModalDinamico') {
+			const modal = document.getElementById(modalId);
+			const iframe = document.getElementById(iframeId);
+
+			if (modal) modal.style.display = 'none';
+			if (iframe) iframe.src = '';
+
+			if (elementoOrigemFocoModal) {
+				elementoOrigemFocoModal.focus();
+				elementoOrigemFocoModal = null;
+			}
+		}
+
+		// Controle global de teclado (ESC e Focus Trap) para qualquer modal dinâmica aberta
+		document.addEventListener('keydown', function(event) {
+			// Busca a modal que estiver visível no momento
+			const modalAtiva = Array.from(document.querySelectorAll('[role="dialog"]'))
+				.find(m => m.style.display === 'flex');
+
+			if (!modalAtiva) return;
+
+			const iframeId = modalAtiva.dataset.iframeId;
+
+			if (event.key === "Escape") {
+				fecharJanelaDinamica(modalAtiva.id, iframeId);
+				return;
+			}
+
+			if (event.key === "Tab") {
+				const focaveis = modalAtiva.querySelectorAll('button, iframe, [tabindex]:not([tabindex="-1"])');
+				if (focaveis.length === 0) return;
+
+				const primeiro = focaveis[0];
+				const ultimo = focaveis[focaveis.length - 1];
+
+				if (event.shiftKey) {
+					if (document.activeElement === primeiro || document.activeElement === modalAtiva) {
+						event.preventDefault();
+						ultimo.focus();
+					}
+				} else {
+					if (document.activeElement === ultimo) {
+						event.preventDefault();
+						primeiro.focus();
+					}
+				}
+			}
+		});
 	</script>
 
 </body>
