@@ -2261,20 +2261,13 @@
                 <li><a href="#quem-somos">Quem Somos</a></li>
                 <li><a href="#atuacao">Atuação</a></li>
                 <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#eventos-cursos">Atividades</a></li>
-				<li><a href="noticias.html"
-				       onclick="abrirJanelaDinamica(event, this.href, { 
-						modalId: 'ModalNoticias',
-						iframeId: 'iframeNoticias',
-						btnFecharId: 'btnFecharNoticias',
-						largura: '650px', 
-						altura: '600px', 
-						titulo: 'Notícias - ABAA',
-						fecharAoClicarFora: false 
-					})">
-				     Notícias
+                <li><a href="#eventos-cursos">Atividades</a></li>				
+				<li>
+					<a href="noticias.html"
+						onclick="abrirJanelaDinamica(event, this.href, { modalId: 'ModalNoticias', iframeId: 'iframeNoticias', btnFecharId: 'btnFecharNoticias', largura: '650px', altura: '600px', titulo: 'Not&iacute;cias - ABAA', fecharAoClicarFora: false })">
+						Notícias
 					</a>
-				</li>
+				</li>				
 				<li><a href="#acoes-videos">Vídeos</a></li>
 				<li><a href="mural.html"				
 				       onclick="abrirJanela(event, this.href)">
@@ -2329,15 +2322,7 @@
 			</li>			
 			<li>
 				<a href="noticias.html"
-				    onclick="abrirJanelaDinamica(event, this.href, { 
-						modalId: 'ModalNoticias',
-						iframeId: 'iframeNoticias',
-						btnFecharId: 'btnFecharNoticias',
-						largura: '650px', 
-						altura: '600px', 
-						titulo: 'Notícias - ABAA',
-						fecharAoClicarFora: false 
-					})">
+					onclick="abrirJanelaDinamica(event, this.href, { modalId: 'ModalNoticias', iframeId: 'iframeNoticias', btnFecharId: 'btnFecharNoticias', largura: '650px', altura: '600px', titulo: 'Not&iacute;cias - ABAA', fecharAoClicarFora: false })">
 					<span class="lat-icone">📰</span>
 					<span class="lat-texto">Nossas Notícias</span>
 				</a>
@@ -3151,13 +3136,27 @@
 			});
 		}
 
-		// Fecha imediatamente ao clicar em qualquer link
-		menuLateral.querySelectorAll("a").forEach(link => {
-			link.addEventListener("click", () => {
+		
+		
+		// Comportamento ao clicar/tocar nos itens do menu lateral
+	    menuLateral.querySelectorAll("a").forEach(link => {
+			link.addEventListener("click", (e) => {
+				// No celular: se o menu estiver fechado e o usuário tocar em um ícone,
+				// primeiro expande o menu para mostrar o texto em vez de navegar direto
+				if (!temMouse && !menuLateral.classList.contains("expandido")) {
+					e.preventDefault();
+					e.stopPropagation();
+					e.stopImmediatePropagation(); // Impede que o onclick="abrirJanelaDinamica(...)" dispare no 1º toque
+					abrirMenuLateral();
+					return;
+				}
+
+				// Se já estiver aberto (ou se for no computador), recolhe e deixa o link/modal abrir normalmente
 				bloqueadoPorClique = true;
 				fecharMenuLateral();
 			});
 		});
+
 
 		// Fecha ao clicar/tocar fora do menu
 		document.addEventListener("click", (e) => {
